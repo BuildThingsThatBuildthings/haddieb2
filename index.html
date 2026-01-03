@@ -1,0 +1,4139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE MOST EPIC WEBSITE IN THE UNIVERSE</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --rainbow: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-yellow: #ffff00;
+        }
+
+        @font-face {
+            font-family: 'Comic';
+            src: local('Comic Sans MS'), local('Chalkboard');
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Comic Sans MS', 'Chalkboard', cursive;
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 400% 400%;
+            animation: rainbowBg 8s ease infinite;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="24" font-size="24">🪄</text></svg>'), auto;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        body:focus {
+            outline: none;
+        }
+
+        body.night-mode {
+            background: linear-gradient(45deg, #0a0a2e, #1a1a4e, #2a1a5e, #1a0a3e);
+            background-size: 400% 400%;
+        }
+
+        body.shake { animation: shake 0.5s ease; }
+        body.disco-mode { animation: disco 0.2s infinite; }
+        body.rainbow-mode * { animation: hueRotate 0.5s infinite; }
+        body.matrix-mode { background: #000 !important; }
+        body.inverted { filter: invert(1) hue-rotate(180deg); }
+        body.blur-mode { filter: blur(2px); }
+        body.giant-mode { transform: scale(1.2); }
+        body.tiny-mode { transform: scale(0.8); }
+        body.spinning { animation: spinWorld 2s linear infinite; }
+        body.gravity-flip { transform: rotate(180deg); }
+
+        @keyframes rainbowBg { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-10px) rotate(-1deg); } 75% { transform: translateX(10px) rotate(1deg); } }
+        @keyframes disco { 0% { background: #ff0000; } 20% { background: #ffff00; } 40% { background: #00ff00; } 60% { background: #0000ff; } 80% { background: #ff00ff; } 100% { background: #ff0000; } }
+        @keyframes hueRotate { to { filter: hue-rotate(360deg); } }
+        @keyframes spinWorld { to { transform: rotate(360deg); } }
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+        @keyframes wiggle { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+        @keyframes glow { 0%,100% { box-shadow: 0 0 20px currentColor; } 50% { box-shadow: 0 0 60px currentColor, 0 0 100px currentColor; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes colorCycle { 0% { color: #ff0000; } 14% { color: #ff7f00; } 28% { color: #ffff00; } 42% { color: #00ff00; } 57% { color: #0000ff; } 71% { color: #4b0082; } 85% { color: #9400d3; } 100% { color: #ff0000; } }
+        @keyframes borderRainbow { 0% { border-color: #ff0000; } 14% { border-color: #ff7f00; } 28% { border-color: #ffff00; } 42% { border-color: #00ff00; } 57% { border-color: #0000ff; } 71% { border-color: #4b0082; } 85% { border-color: #9400d3; } 100% { border-color: #ff0000; } }
+        @keyframes textGlow { 0%,100% { text-shadow: 0 0 10px currentColor, 0 0 20px currentColor; } 50% { text-shadow: 0 0 30px currentColor, 0 0 60px currentColor, 0 0 90px currentColor; } }
+        @keyframes flyAcross { 0% { left: -150px; } 100% { left: calc(100% + 150px); } }
+        @keyframes flyUp { 0% { bottom: -100px; opacity: 1; } 100% { bottom: 120%; opacity: 0; } }
+        @keyframes fall { 0% { top: -50px; opacity: 1; } 100% { top: 120%; opacity: 0; } }
+        @keyframes spiral { 0% { transform: rotate(0deg) translateX(50px) rotate(0deg); } 100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); } }
+        @keyframes explode { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+        @keyframes implode { 0% { transform: scale(2); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+        @keyframes warp { 0% { transform: perspective(500px) rotateY(0deg); } 100% { transform: perspective(500px) rotateY(360deg); } }
+        @keyframes glitch { 0%,100% { transform: translate(0); } 20% { transform: translate(-5px, 5px); } 40% { transform: translate(5px, -5px); } 60% { transform: translate(-5px, -5px); } 80% { transform: translate(5px, 5px); } }
+        @keyframes matrix { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+        @keyframes orbit { 0% { transform: rotate(0deg) translateX(var(--orbit-radius, 100px)) rotate(0deg); } 100% { transform: rotate(360deg) translateX(var(--orbit-radius, 100px)) rotate(-360deg); } }
+        @keyframes portalSpin { 0% { transform: rotate(0deg) scale(1); box-shadow: 0 0 50px #ff00ff; } 50% { transform: rotate(180deg) scale(1.2); box-shadow: 0 0 100px #00ffff; } 100% { transform: rotate(360deg) scale(1); box-shadow: 0 0 50px #ff00ff; } }
+        @keyframes blackHole { 0%,100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.5); filter: brightness(0.5); } }
+        @keyframes supernova { 0% { transform: scale(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: scale(5); } 100% { transform: scale(10); opacity: 0; } }
+        @keyframes petBounce { 0%,100% { transform: translateY(0) scaleY(1); } 30% { transform: translateY(-30px) scaleY(1.1); } 50% { transform: translateY(0) scaleY(0.9); } }
+        @keyframes petWiggle { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+        @keyframes petSleep { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(0.95); } }
+        @keyframes lightning { 0%,100% { opacity: 0; } 10%,30%,50% { opacity: 1; } 20%,40% { opacity: 0.5; } }
+        @keyframes tornado { 0% { transform: rotate(0deg) scaleX(1); } 50% { transform: rotate(180deg) scaleX(0.8); } 100% { transform: rotate(360deg) scaleX(1); } }
+        @keyframes wave { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes typewriter { from { width: 0; } to { width: 100%; } }
+
+        /* ===== MAIN CONTAINER ===== */
+        .universe {
+            position: relative;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ===== EPIC HEADER ===== */
+        .epic-header {
+            text-align: center;
+            margin: 20px 0;
+            perspective: 1000px;
+        }
+
+        .main-title {
+            font-size: clamp(2rem, 8vw, 5rem);
+            color: white;
+            text-shadow:
+                4px 4px 0 #ff0000,
+                8px 8px 0 #ff7f00,
+                12px 12px 0 #ffff00,
+                16px 16px 0 #00ff00,
+                20px 20px 0 #0000ff,
+                24px 24px 0 #4b0082,
+                0 0 50px #fff,
+                0 0 100px #ff00ff;
+            animation: float 2s ease-in-out infinite, textGlow 1s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .main-title:hover {
+            transform: scale(1.1) rotateY(10deg);
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 2rem);
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowBg 3s linear infinite;
+            background-size: 400% 400%;
+        }
+
+        /* ===== STATS PANEL ===== */
+        .stats-panel {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.8);
+            border: 3px solid;
+            border-radius: 20px;
+            padding: 15px;
+            color: white;
+            font-size: 0.9rem;
+            z-index: 9999;
+            animation: borderRainbow 2s linear infinite;
+            backdrop-filter: blur(10px);
+            max-width: 200px;
+        }
+
+        .stats-panel div { margin: 5px 0; }
+        .stat-value { font-weight: bold; color: #ffff00; }
+        .level-display { font-size: 1.5rem; text-align: center; animation: pulse 1s infinite; }
+
+        /* ===== CONTROL PANELS ===== */
+        .controls {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 9999;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.9);
+            border: 2px solid #333;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px white;
+        }
+
+        .control-btn.active {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            color: white;
+        }
+
+        /* ===== TABS SYSTEM ===== */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.2);
+            border: 3px solid white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: white;
+            color: #333;
+            transform: scale(1.1);
+            box-shadow: 0 0 30px white;
+        }
+
+        .tab-content {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== RAINBOW BUTTONS ===== */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .rainbow-btn {
+            padding: 25px;
+            font-size: 1.3rem;
+            border: 4px solid white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rainbow-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .rainbow-btn:hover::before { opacity: 1; animation: shine 0.5s; }
+        @keyframes shine { from { left: -50%; } to { left: 150%; } }
+
+        .rainbow-btn:hover {
+            transform: scale(1.15) rotate(3deg);
+            box-shadow: 0 10px 40px currentColor, 0 0 60px currentColor;
+            animation: wiggle 0.2s infinite;
+        }
+
+        .rainbow-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mega-btn {
+            grid-column: 1 / -1;
+            background: var(--rainbow);
+            background-size: 400% 400%;
+            animation: rainbowBg 2s linear infinite;
+            font-size: 1.8rem;
+            padding: 30px;
+        }
+
+        /* ===== COLOR DISPLAY ===== */
+        .color-display {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 8px solid white;
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            box-shadow: 0 0 50px rgba(255,255,255,0.5), inset 0 0 50px rgba(255,255,255,0.2);
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+
+        .color-display:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 100px currentColor;
+        }
+
+        .animal-display {
+            font-size: 5rem;
+            animation: bounce 0.5s;
+        }
+
+        /* ===== VIRTUAL PET ===== */
+        .pet-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            max-width: 500px;
+            margin: 20px auto;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+
+        .pet-display {
+            font-size: 8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .pet-display:hover { transform: scale(1.2); }
+        .pet-display.happy { animation: petBounce 0.5s infinite; }
+        .pet-display.excited { animation: petWiggle 0.2s infinite; }
+        .pet-display.sleeping { animation: petSleep 2s infinite; opacity: 0.7; }
+
+        .pet-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .pet-stat-bar {
+            background: #eee;
+            border-radius: 10px;
+            height: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pet-stat-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .pet-stat-label {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            line-height: 25px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .pet-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .pet-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .pet-btn:hover { transform: scale(1.1); }
+
+        /* ===== MUSIC MIXER ===== */
+        .mixer-container {
+            background: rgba(0,0,0,0.9);
+            border-radius: 30px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .mixer-title {
+            color: white;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: colorCycle 3s linear infinite;
+        }
+
+        .drum-pads {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .drum-pad {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drum-pad:hover { transform: scale(1.05); }
+        .drum-pad:active, .drum-pad.active { transform: scale(0.95); box-shadow: 0 0 30px currentColor; }
+
+        .piano-keys {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 20px 0;
+        }
+
+        .piano-key {
+            width: 50px;
+            height: 150px;
+            border: none;
+            border-radius: 0 0 10px 10px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .piano-key.white { background: white; }
+        .piano-key.black { background: #333; height: 100px; width: 35px; margin: 0 -17px; z-index: 1; }
+        .piano-key:active { transform: scaleY(0.95); opacity: 0.8; }
+
+        .beat-sequencer {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin: 20px 0;
+        }
+
+        .beat-cell {
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .beat-cell.active { background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
+        .beat-cell.playing { animation: pulse 0.2s; }
+
+        /* ===== MINI GAMES ===== */
+        .game-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .game-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: colorCycle 2s linear infinite;
+        }
+
+        .game-area {
+            background: #222;
+            border-radius: 20px;
+            padding: 20px;
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .catch-target {
+            position: absolute;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: transform 0.1s;
+            animation: float 1s ease-in-out infinite;
+        }
+
+        .catch-target:hover { transform: scale(1.2); }
+
+        .game-score {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card:hover { transform: scale(1.05); }
+        .memory-card.flipped { transform: rotateY(180deg); background: white; }
+        .memory-card.matched { background: #00ff00; animation: pulse 0.5s; }
+
+        /* ===== WEATHER EFFECTS ===== */
+        .weather-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .rain-drop {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(transparent, #00bfff);
+            animation: fall 1s linear forwards;
+        }
+
+        .snow-flake {
+            position: absolute;
+            color: white;
+            animation: fall 5s linear forwards;
+            text-shadow: 0 0 10px white;
+        }
+
+        .lightning-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            animation: lightning 0.5s;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* ===== FLOATING ELEMENTS ===== */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .creature {
+            position: fixed;
+            font-size: 4rem;
+            pointer-events: none;
+            z-index: 200;
+        }
+
+        .unicorn { animation: flyAcross 6s linear forwards; }
+        .dragon { animation: flyAcross 8s linear forwards; top: 20%; }
+        .phoenix { animation: flyAcross 5s linear forwards; top: 30%; filter: drop-shadow(0 0 20px #ff4500); }
+        .ufo { animation: flyAcross 4s linear forwards; top: 15%; }
+        .rocket { animation: flyUp 3s ease-in forwards; }
+        .meteor { animation: fall 2s linear forwards; transform: rotate(45deg); }
+
+        /* ===== PORTAL ===== */
+        .portal {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#ff00ff, #00ffff, #ffff00, #ff00ff);
+            animation: portalSpin 2s linear infinite;
+            cursor: pointer;
+            z-index: 500;
+        }
+
+        .portal::after {
+            content: '🌀';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+        }
+
+        /* ===== BLACK HOLE ===== */
+        .black-hole {
+            position: fixed;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #000 0%, #000 40%, #4b0082 60%, #9400d3 80%, transparent 100%);
+            animation: blackHole 3s ease-in-out infinite;
+            cursor: pointer;
+            z-index: 500;
+        }
+
+        /* ===== GALAXY ===== */
+        .galaxy {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background:
+                radial-gradient(ellipse at center, rgba(255,255,255,0.3) 0%, transparent 50%),
+                conic-gradient(from 0deg, #ff006630, #00ff6630, #0066ff30, #ff00ff30, #ff006630);
+            animation: spin 20s linear infinite;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* ===== ACHIEVEMENTS ===== */
+        .achievement-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, gold, orange);
+            padding: 30px 50px;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 10000;
+            box-shadow: 0 0 100px gold;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .achievement-popup.show { transform: translate(-50%, -50%) scale(1); }
+
+        .achievement-popup h2 { font-size: 2rem; margin-bottom: 10px; }
+        .achievement-popup p { font-size: 1.2rem; }
+
+        /* ===== COMBO DISPLAY ===== */
+        .combo-display {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 6rem;
+            color: white;
+            text-shadow: 0 0 50px #ff00ff, 0 0 100px #00ffff;
+            pointer-events: none;
+            z-index: 9000;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .combo-display.show {
+            opacity: 1;
+            animation: explode 1s forwards;
+        }
+
+        /* ===== POWER METER ===== */
+        .power-meter {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 30px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            border: 3px solid white;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .power-fill {
+            height: 100%;
+            background: var(--rainbow);
+            background-size: 400% 400%;
+            animation: rainbowBg 1s linear infinite;
+            transition: width 0.3s;
+            border-radius: 15px;
+        }
+
+        .power-label {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            line-height: 30px;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        /* ===== INVENTORY ===== */
+        .inventory {
+            position: fixed;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            border-radius: 15px;
+            z-index: 9999;
+        }
+
+        .inventory-slot {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .inventory-slot:hover { transform: scale(1.1); background: rgba(255,255,255,0.2); }
+        .inventory-slot.active { border-color: gold; box-shadow: 0 0 10px gold; }
+
+        /* ===== COLLECTIBLES DISPLAY ===== */
+        .collectibles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .collectible {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .collectible:hover { transform: scale(1.1) rotate(5deg); }
+        .collectible.locked { filter: grayscale(1) brightness(0.5); }
+        .collectible.locked::after { content: '🔒'; position: absolute; font-size: 1.5rem; }
+        .collectible.new { animation: pulse 1s infinite; box-shadow: 0 0 20px gold; }
+
+        /* ===== SECRET ROOM ===== */
+        .secret-room {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a0a3e, #000);
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .secret-room.active { display: flex; animation: fadeIn 1s; }
+
+        .secret-room h1 {
+            font-size: 4rem;
+            color: gold;
+            text-shadow: 0 0 50px gold;
+            animation: textGlow 2s infinite;
+        }
+
+        .secret-room .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* ===== MATRIX RAIN ===== */
+        .matrix-column {
+            position: fixed;
+            top: -100%;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 1.2rem;
+            writing-mode: vertical-rl;
+            animation: matrix 10s linear infinite;
+            z-index: 60;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        /* ===== TORNADO ===== */
+        .tornado {
+            position: fixed;
+            font-size: 6rem;
+            animation: tornado 1s linear infinite;
+            z-index: 400;
+        }
+
+        /* ===== FOOTER ===== */
+        .epic-footer {
+            margin-top: 50px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            font-size: 1.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .footer-emojis {
+            font-size: 2rem;
+            animation: wave 1s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .footer-emojis:nth-child(2) { animation-delay: 0.1s; }
+        .footer-emojis:nth-child(3) { animation-delay: 0.2s; }
+        .footer-emojis:nth-child(4) { animation-delay: 0.3s; }
+        .footer-emojis:nth-child(5) { animation-delay: 0.4s; }
+
+        /* ===== EFFECTS LAYER ===== */
+        .effects-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: explode 1s forwards;
+        }
+
+        .confetti {
+            width: 10px;
+            height: 10px;
+            animation: fall 3s linear forwards;
+        }
+
+        .sparkle {
+            font-size: 1.5rem;
+            animation: explode 1s forwards;
+        }
+
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        /* ===== CURSOR TRAIL ===== */
+        .cursor-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            font-size: 1.5rem;
+            animation: explode 1s forwards;
+        }
+
+        /* ===== SCREEN FLASH ===== */
+        .screen-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9997;
+            opacity: 0;
+            transition: opacity 0.1s;
+        }
+
+        /* ===== DISCO BALL ===== */
+        .disco-ball {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5rem;
+            transition: all 0.5s;
+            z-index: 1000;
+            animation: spin 3s linear infinite;
+        }
+
+        .disco-ball.active { top: 20px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .main-title { font-size: 2rem; }
+            .stats-panel { font-size: 0.7rem; padding: 10px; }
+            .controls { top: auto; bottom: 10px; right: 10px; }
+            .button-grid { grid-template-columns: repeat(2, 1fr); }
+            .piano-key { width: 30px; height: 100px; }
+            .piano-key.black { width: 20px; height: 70px; margin: 0 -10px; }
+        }
+
+        /* ===== KONAMI CODE EASTER EGG ===== */
+        .konami-mode .main-title { animation: glitch 0.5s infinite; }
+        .konami-mode { filter: hue-rotate(180deg); }
+
+        /* ===== ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+        }
+
+        /* ===== TYPING DISPLAY ===== */
+        .typing-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 8000;
+            pointer-events: none;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .typed-text {
+            font-size: clamp(3rem, 10vw, 8rem);
+            color: white;
+            text-shadow:
+                4px 4px 0 #ff0000,
+                8px 8px 0 #ff7f00,
+                12px 12px 0 #ffff00,
+                0 0 50px #fff,
+                0 0 100px #ff00ff;
+            animation: textGlow 1s ease-in-out infinite;
+            word-wrap: break-word;
+            font-family: 'Comic Sans MS', cursive;
+            letter-spacing: 5px;
+        }
+
+        .typed-char {
+            display: inline-block;
+            animation: charPop 0.3s ease-out;
+        }
+
+        @keyframes charPop {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            50% { transform: scale(1.5) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .floating-letter {
+            position: fixed;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 0 0 20px currentColor;
+            pointer-events: none;
+            z-index: 7000;
+            animation: letterFloat 3s ease-out forwards;
+        }
+
+        @keyframes letterFloat {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-200px) scale(0.5) rotate(360deg); opacity: 0; }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 1em;
+            background: white;
+            margin-left: 5px;
+            animation: cursorBlink 0.5s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes cursorBlink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .word-explosion {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 7500;
+            animation: wordExplode 1s ease-out forwards;
+        }
+
+        @keyframes wordExplode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(3) translateY(-100px); opacity: 0; }
+        }
+
+        /* === SPECIAL MODES === */
+        .vaporwave-mode {
+            background: linear-gradient(180deg, #ff6ad5, #c774e8, #ad8cff, #8795e8, #94d0ff) !important;
+        }
+
+        .sunset-mode {
+            background: linear-gradient(180deg, #ff7e5f, #feb47b, #ffcf48) !important;
+        }
+
+        .ocean-mode {
+            background: linear-gradient(180deg, #000046, #1cb5e0, #00d4ff) !important;
+        }
+
+        .forest-mode {
+            background: linear-gradient(180deg, #134e5e, #71b280, #2d5016) !important;
+        }
+
+        .lava-mode {
+            background: linear-gradient(180deg, #f12711, #f5af19, #000000) !important;
+        }
+
+        /* ===== CHESS GAME ===== */
+        .chess-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 30px;
+            max-width: 700px;
+            margin: 20px auto;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+
+        .chess-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: colorCycle 3s linear infinite;
+        }
+
+        .chess-status {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            width: 480px;
+            height: 480px;
+            max-width: 90vw;
+            max-height: 90vw;
+            margin: 20px auto;
+            border: 5px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: #b58863;
+        }
+
+        .chess-square {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .chess-square.light {
+            background-color: #f0d9b5 !important;
+        }
+
+        .chess-square.dark {
+            background-color: #b58863 !important;
+        }
+
+        .chess-square:hover {
+            filter: brightness(1.1);
+        }
+
+        .chess-square.selected {
+            background: #7fff7f !important;
+            box-shadow: inset 0 0 20px rgba(0,255,0,0.5);
+        }
+
+        .chess-square.valid-move {
+            position: relative;
+        }
+
+        .chess-square.valid-move::after {
+            content: '';
+            position: absolute;
+            width: 30%;
+            height: 30%;
+            background: rgba(0, 150, 0, 0.5);
+            border-radius: 50%;
+        }
+
+        .chess-square.valid-capture::after {
+            content: '';
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border: 5px solid rgba(255, 0, 0, 0.5);
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .chess-square.last-move {
+            background: #cdd26a !important;
+        }
+
+        .chess-square.in-check {
+            background: #ff6b6b !important;
+            animation: pulse 0.5s infinite;
+        }
+
+        .chess-piece {
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+            transition: transform 0.1s;
+            user-select: none;
+        }
+
+        .chess-square:hover .chess-piece {
+            transform: scale(1.1);
+        }
+
+        .chess-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .chess-player {
+            padding: 15px 25px;
+            border-radius: 15px;
+            min-width: 150px;
+        }
+
+        .chess-player.white-player {
+            background: linear-gradient(135deg, #f5f5f5, #ddd);
+            border: 3px solid #333;
+        }
+
+        .chess-player.black-player {
+            background: linear-gradient(135deg, #333, #555);
+            color: white;
+            border: 3px solid #333;
+        }
+
+        .chess-player.active-player {
+            box-shadow: 0 0 20px gold;
+            animation: pulse 1s infinite;
+        }
+
+        .captured-pieces {
+            font-size: 1.5rem;
+            min-height: 30px;
+            margin-top: 5px;
+        }
+
+        .chess-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .chess-btn {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .chess-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .promotion-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .promotion-modal.active {
+            display: flex;
+        }
+
+        .promotion-choices {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .promotion-choices h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .promotion-pieces {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .promotion-piece {
+            font-size: 4rem;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .promotion-piece:hover {
+            background: #eee;
+            transform: scale(1.2);
+        }
+
+        .move-history {
+            max-height: 150px;
+            overflow-y: auto;
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        /* Bot Selector Styles */
+        .bot-selector {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .bot-selector h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .bot-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .bot-btn {
+            background: rgba(255,255,255,0.9);
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bot-btn:hover {
+            transform: scale(1.05);
+            border-color: #ffd700;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .bot-btn.selected {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .bot-icon {
+            font-size: 2rem;
+        }
+
+        .bot-name {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .bot-desc {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .bot-thinking {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .bot-thinking.active {
+            display: flex;
+        }
+
+        .thinking-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .thinking-dots span {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: thinkingBounce 1.4s infinite ease-in-out;
+        }
+
+        .thinking-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .thinking-dots span:nth-child(2) { animation-delay: -0.16s; }
+        .thinking-dots span:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes thinkingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body tabindex="0" autofocus>
+    <div class="effects-layer" id="effects"></div>
+    <div class="screen-flash" id="screenFlash"></div>
+    <div class="disco-ball" id="discoBall">🪩</div>
+    <div class="weather-container" id="weather"></div>
+
+    <!-- TYPING DISPLAY -->
+    <div class="typing-container" id="typingContainer">
+        <div class="typed-text" id="typedText"><span class="typing-cursor"></span></div>
+        <p style="font-size: 1rem; color: rgba(255,255,255,0.7); margin-top: 10px; pointer-events: none;">Just start typing!</p>
+    </div>
+
+    <!-- Hidden input for mobile/fallback -->
+    <input type="text" id="hiddenInput" style="position: fixed; top: -100px; left: -100px; opacity: 0; pointer-events: none;" autocomplete="off" />
+
+    <div class="combo-display" id="comboDisplay">COMBO!</div>
+
+    <div class="achievement-popup" id="achievement">
+        <h2 id="achievementTitle">🏆 ACHIEVEMENT!</h2>
+        <p id="achievementText">You did something amazing!</p>
+    </div>
+
+    <div class="secret-room" id="secretRoom">
+        <button class="close-btn" onclick="closeSecretRoom()">✖</button>
+        <h1>🌟 SECRET DIMENSION 🌟</h1>
+        <p style="color: white; font-size: 2rem; margin: 20px;">You found the hidden realm!</p>
+        <div id="secretContent"></div>
+    </div>
+
+    <!-- STATS PANEL -->
+    <div class="stats-panel">
+        <div class="level-display">⭐ Level <span id="level">1</span></div>
+        <div>🎯 Clicks: <span class="stat-value" id="clicks">0</span></div>
+        <div>🔥 Combo: <span class="stat-value" id="combo">0</span>x</div>
+        <div>💎 Score: <span class="stat-value" id="score">0</span></div>
+        <div>🌟 Magic: <span class="stat-value" id="magic">0</span></div>
+        <div>🏆 Achievements: <span class="stat-value" id="achievementCount">0</span></div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <button class="control-btn" onclick="toggleSound()" id="soundBtn">🔊 Sound</button>
+        <button class="control-btn" onclick="toggleDisco()" id="discoBtn">🕺 Disco</button>
+        <button class="control-btn" onclick="toggleNight()" id="nightBtn">🌙 Night</button>
+        <button class="control-btn" onclick="toggleMatrix()" id="matrixBtn">💊 Matrix</button>
+        <button class="control-btn" onclick="toggleWeather()" id="weatherBtn">🌧️ Weather</button>
+        <button class="control-btn" onclick="spawnPortal()">🌀 Portal</button>
+        <button class="control-btn" onclick="spawnBlackHole()">🕳️ Black Hole</button>
+        <button class="control-btn" onclick="ULTIMATE_CHAOS()">👾 CHAOS</button>
+    </div>
+
+    <!-- POWER METER -->
+    <div class="power-meter">
+        <div class="power-label">⚡ POWER: <span id="powerValue">0</span>%</div>
+        <div class="power-fill" id="powerFill" style="width: 0%"></div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="inventory" id="inventory">
+        <div class="inventory-slot" onclick="useItem(0)">🪄</div>
+        <div class="inventory-slot" onclick="useItem(1)"></div>
+        <div class="inventory-slot" onclick="useItem(2)"></div>
+        <div class="inventory-slot" onclick="useItem(3)"></div>
+        <div class="inventory-slot" onclick="useItem(4)"></div>
+        <div class="inventory-slot" onclick="useItem(5)"></div>
+        <div class="inventory-slot" onclick="useItem(6)"></div>
+        <div class="inventory-slot" onclick="useItem(7)"></div>
+    </div>
+
+    <!-- MAIN UNIVERSE -->
+    <div class="universe">
+        <header class="epic-header">
+            <h1 class="main-title" onclick="titleClick()">🌈✨ THE MOST EPIC WEBSITE IN THE UNIVERSE ✨🌈</h1>
+            <p class="subtitle">Where EVERYTHING is possible and dreams come true!</p>
+        </header>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('main')">🎨 Colors</button>
+            <button class="tab-btn" onclick="showTab('pet')">🐾 Pet</button>
+            <button class="tab-btn" onclick="showTab('music')">🎵 Music</button>
+            <button class="tab-btn" onclick="showTab('games')">🎮 Games</button>
+            <button class="tab-btn" onclick="showTab('chess')">♟️ Chess</button>
+            <button class="tab-btn" onclick="showTab('collect')">💎 Collect</button>
+            <button class="tab-btn" onclick="showTab('themes')">🎭 Themes</button>
+        </div>
+
+        <!-- MAIN TAB - Colors -->
+        <div class="tab-content active" id="tab-main">
+            <div class="color-display" id="colorDisplay" onclick="clickOrb()">
+                <span style="font-size: 4rem;">✨</span>
+                <span>Click for MAGIC!</span>
+            </div>
+
+            <div class="button-grid">
+                <button class="rainbow-btn" style="background: #ff0000;" onclick="colorClick('Red', '#ff0000', 0)">❤️ RED</button>
+                <button class="rainbow-btn" style="background: #ff7f00;" onclick="colorClick('Orange', '#ff7f00', 1)">🧡 ORANGE</button>
+                <button class="rainbow-btn" style="background: #ffff00; color: #333;" onclick="colorClick('Yellow', '#ffff00', 2)">💛 YELLOW</button>
+                <button class="rainbow-btn" style="background: #00ff00; color: #333;" onclick="colorClick('Green', '#00ff00', 3)">💚 GREEN</button>
+                <button class="rainbow-btn" style="background: #0000ff;" onclick="colorClick('Blue', '#0000ff', 4)">💙 BLUE</button>
+                <button class="rainbow-btn" style="background: #4b0082;" onclick="colorClick('Indigo', '#4b0082', 5)">💜 INDIGO</button>
+                <button class="rainbow-btn" style="background: #9400d3;" onclick="colorClick('Violet', '#9400d3', 6)">🩷 VIOLET</button>
+
+                <button class="rainbow-btn mega-btn" onclick="MEGA_RAINBOW()">
+                    🌈💥 MEGA RAINBOW EXPLOSION 💥🌈
+                </button>
+
+                <button class="rainbow-btn mega-btn" style="background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00);" onclick="SUPERNOVA()">
+                    ⭐💫 SUPERNOVA BLAST 💫⭐
+                </button>
+
+                <button class="rainbow-btn mega-btn" style="background: linear-gradient(45deg, #000, #4b0082, #000);" onclick="GALAXY_MODE()">
+                    🌌🪐 GALAXY MODE 🪐🌌
+                </button>
+            </div>
+        </div>
+
+        <!-- PET TAB -->
+        <div class="tab-content" id="tab-pet">
+            <div class="pet-container">
+                <h2 style="font-size: 2rem; margin-bottom: 20px; animation: colorCycle 2s linear infinite;">🐾 Your Magic Pet 🐾</h2>
+
+                <div class="pet-display" id="petDisplay" onclick="petPet()">🐱</div>
+                <p id="petName" style="font-size: 1.5rem; margin: 10px 0;">Sparkles</p>
+                <p id="petMood" style="font-size: 1.2rem;">Mood: Happy 😊</p>
+
+                <div class="pet-stats">
+                    <div>
+                        <span>❤️ Health</span>
+                        <div class="pet-stat-bar">
+                            <div class="pet-stat-fill" id="petHealth" style="width: 100%; background: #ff4444;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <span>😊 Happiness</span>
+                        <div class="pet-stat-bar">
+                            <div class="pet-stat-fill" id="petHappiness" style="width: 80%; background: #ffdd44;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <span>🍕 Hunger</span>
+                        <div class="pet-stat-bar">
+                            <div class="pet-stat-fill" id="petHunger" style="width: 60%; background: #44ff44;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <span>⚡ Energy</span>
+                        <div class="pet-stat-bar">
+                            <div class="pet-stat-fill" id="petEnergy" style="width: 90%; background: #44ddff;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-buttons">
+                    <button class="pet-btn" style="background: #ff6b6b;" onclick="feedPet()">🍕 Feed</button>
+                    <button class="pet-btn" style="background: #4ecdc4;" onclick="playWithPet()">🎾 Play</button>
+                    <button class="pet-btn" style="background: #ffe66d;" onclick="petPet()">💝 Pet</button>
+                    <button class="pet-btn" style="background: #95e1d3;" onclick="sleepPet()">😴 Sleep</button>
+                    <button class="pet-btn" style="background: #dda0dd;" onclick="evolvePet()">✨ Evolve</button>
+                    <button class="pet-btn" style="background: #ffa500;" onclick="changePet()">🔄 Change</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MUSIC TAB -->
+        <div class="tab-content" id="tab-music">
+            <div class="mixer-container">
+                <h2 class="mixer-title">🎵 EPIC MUSIC MIXER 🎵</h2>
+
+                <div class="drum-pads">
+                    <button class="drum-pad" style="background: #ff6b6b;" onclick="playDrum(0)">🥁</button>
+                    <button class="drum-pad" style="background: #4ecdc4;" onclick="playDrum(1)">🎵</button>
+                    <button class="drum-pad" style="background: #ffe66d;" onclick="playDrum(2)">🔔</button>
+                    <button class="drum-pad" style="background: #95e1d3;" onclick="playDrum(3)">👏</button>
+                    <button class="drum-pad" style="background: #dda0dd;" onclick="playDrum(4)">🎺</button>
+                    <button class="drum-pad" style="background: #ff8c00;" onclick="playDrum(5)">🎸</button>
+                    <button class="drum-pad" style="background: #00ced1;" onclick="playDrum(6)">🎹</button>
+                    <button class="drum-pad" style="background: #ff69b4;" onclick="playDrum(7)">🎤</button>
+                </div>
+
+                <div class="piano-keys">
+                    <button class="piano-key white" onclick="playPiano(261.63)"></button>
+                    <button class="piano-key black" onclick="playPiano(277.18)"></button>
+                    <button class="piano-key white" onclick="playPiano(293.66)"></button>
+                    <button class="piano-key black" onclick="playPiano(311.13)"></button>
+                    <button class="piano-key white" onclick="playPiano(329.63)"></button>
+                    <button class="piano-key white" onclick="playPiano(349.23)"></button>
+                    <button class="piano-key black" onclick="playPiano(369.99)"></button>
+                    <button class="piano-key white" onclick="playPiano(392.00)"></button>
+                    <button class="piano-key black" onclick="playPiano(415.30)"></button>
+                    <button class="piano-key white" onclick="playPiano(440.00)"></button>
+                    <button class="piano-key black" onclick="playPiano(466.16)"></button>
+                    <button class="piano-key white" onclick="playPiano(493.88)"></button>
+                    <button class="piano-key white" onclick="playPiano(523.25)"></button>
+                </div>
+
+                <h3 style="color: white; margin: 20px 0;">🎼 Beat Sequencer</h3>
+                <div class="beat-sequencer" id="beatSequencer"></div>
+
+                <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+                    <button class="control-btn" onclick="toggleBeat()">▶️ Play Beat</button>
+                    <button class="control-btn" onclick="clearBeat()">🗑️ Clear</button>
+                    <button class="control-btn" onclick="randomBeat()">🎲 Random</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAMES TAB -->
+        <div class="tab-content" id="tab-games">
+            <div class="tabs" style="margin-bottom: 20px;">
+                <button class="tab-btn active" onclick="showGame('catch')">🎯 Catch</button>
+                <button class="tab-btn" onclick="showGame('memory')">🧠 Memory</button>
+                <button class="tab-btn" onclick="showGame('clicker')">👆 Clicker</button>
+                <button class="tab-btn" onclick="showGame('reaction')">⚡ Reaction</button>
+            </div>
+
+            <div class="game-container" id="game-catch">
+                <h2 class="game-title">🎯 EMOJI CATCH!</h2>
+                <p>Click the emojis before they disappear!</p>
+                <div class="game-area" id="catchArea">
+                    <div class="game-score" id="catchScore">0</div>
+                </div>
+                <button class="control-btn" onclick="startCatchGame()" style="margin-top: 15px;">▶️ Start Game</button>
+            </div>
+
+            <div class="game-container" id="game-memory" style="display: none;">
+                <h2 class="game-title">🧠 MEMORY MATCH!</h2>
+                <p>Find all the matching pairs!</p>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <button class="control-btn" onclick="startMemoryGame()" style="margin-top: 15px;">🔄 New Game</button>
+            </div>
+
+            <div class="game-container" id="game-clicker" style="display: none;">
+                <h2 class="game-title">👆 MEGA CLICKER!</h2>
+                <p>Click as fast as you can in 10 seconds!</p>
+                <div class="game-area" style="display: flex; align-items: center; justify-content: center;">
+                    <button id="clickerBtn" style="font-size: 5rem; background: var(--rainbow); background-size: 400% 400%; animation: rainbowBg 1s linear infinite; border: none; border-radius: 50%; width: 200px; height: 200px; cursor: pointer;" onclick="clickerClick()">👆</button>
+                </div>
+                <div class="game-score" id="clickerScore" style="color: #333; margin-top: 15px;">0 clicks</div>
+                <div id="clickerTimer" style="font-size: 2rem; color: #333;">10.00s</div>
+                <button class="control-btn" onclick="startClickerGame()" style="margin-top: 15px;">▶️ Start</button>
+            </div>
+
+            <div class="game-container" id="game-reaction" style="display: none;">
+                <h2 class="game-title">⚡ REACTION TIME!</h2>
+                <p>Click when the screen turns green!</p>
+                <div class="game-area" id="reactionArea" style="background: #ff4444; display: flex; align-items: center; justify-content: center; cursor: pointer; min-height: 300px;" onclick="reactionClick()">
+                    <span style="font-size: 2rem; color: white;">Wait for green...</span>
+                </div>
+                <div id="reactionResult" style="font-size: 2rem; color: #333; margin-top: 15px;"></div>
+                <button class="control-btn" onclick="startReactionGame()" style="margin-top: 15px;">▶️ Start</button>
+            </div>
+        </div>
+
+        <!-- CHESS TAB -->
+        <div class="tab-content" id="tab-chess">
+            <div class="chess-container">
+                <h2 class="chess-title">♟️ EPIC CHESS ♟️</h2>
+
+                <!-- Bot Selector -->
+                <div class="bot-selector" id="botSelector">
+                    <h3>🤖 Choose Your Opponent</h3>
+                    <div class="bot-options">
+                        <button class="bot-btn" onclick="selectBot('none', this)">
+                            <span class="bot-icon">👤</span>
+                            <span class="bot-name">2 Players</span>
+                            <span class="bot-desc">Play with a friend</span>
+                        </button>
+                        <button class="bot-btn" onclick="selectBot('easy', this)">
+                            <span class="bot-icon">🤖</span>
+                            <span class="bot-name">Easy Bot</span>
+                            <span class="bot-desc">Makes random moves</span>
+                        </button>
+                        <button class="bot-btn" onclick="selectBot('medium', this)">
+                            <span class="bot-icon">🧠</span>
+                            <span class="bot-name">Medium Bot</span>
+                            <span class="bot-desc">Thinks a bit ahead</span>
+                        </button>
+                        <button class="bot-btn" onclick="selectBot('hard', this)">
+                            <span class="bot-icon">👑</span>
+                            <span class="bot-name">Hard Bot</span>
+                            <span class="bot-desc">Strategic mastermind</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chess-status" id="chessStatus">White's Turn</div>
+
+                <div class="bot-thinking" id="botThinking">
+                    <span>🤖 Bot is thinking</span>
+                    <div class="thinking-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="chess-info">
+                    <div class="chess-player white-player active-player" id="whitePlayer">
+                        <div>⬜ White</div>
+                        <div class="captured-pieces" id="whiteCaptured"></div>
+                    </div>
+                    <div class="chess-player black-player" id="blackPlayer">
+                        <div>⬛ Black</div>
+                        <div class="captured-pieces" id="blackCaptured"></div>
+                    </div>
+                </div>
+
+                <div class="chess-board" id="chessBoard"></div>
+
+                <div class="chess-buttons">
+                    <button class="chess-btn" onclick="resetChess()">🔄 New Game</button>
+                    <button class="chess-btn" onclick="undoChessMove()">↩️ Undo</button>
+                    <button class="chess-btn" onclick="flipBoard()">🔃 Flip Board</button>
+                </div>
+
+                <div class="move-history" id="moveHistory">
+                    <strong>Move History:</strong><br>
+                </div>
+            </div>
+
+            <!-- Pawn Promotion Modal -->
+            <div class="promotion-modal" id="promotionModal">
+                <div class="promotion-choices">
+                    <h3>Choose promotion piece:</h3>
+                    <div class="promotion-pieces" id="promotionPieces"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLLECTIBLES TAB -->
+        <div class="tab-content" id="tab-collect">
+            <h2 style="color: white; text-align: center; font-size: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">💎 Your Collection 💎</h2>
+            <p style="color: white; text-align: center; margin-bottom: 20px;">Unlock items by playing and exploring!</p>
+
+            <div class="collectibles-grid" id="collectiblesGrid">
+                <!-- Filled by JS -->
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: white; font-size: 1.3rem;">Collected: <span id="collectedCount">0</span> / <span id="totalCollectibles">50</span></p>
+            </div>
+        </div>
+
+        <!-- THEMES TAB -->
+        <div class="tab-content" id="tab-themes">
+            <h2 style="color: white; text-align: center; font-size: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">🎭 Epic Themes 🎭</h2>
+
+            <div class="button-grid">
+                <button class="rainbow-btn" style="background: linear-gradient(135deg, #ff6ad5, #c774e8);" onclick="setTheme('vaporwave')">🌴 Vaporwave</button>
+                <button class="rainbow-btn" style="background: linear-gradient(135deg, #ff7e5f, #feb47b);" onclick="setTheme('sunset')">🌅 Sunset</button>
+                <button class="rainbow-btn" style="background: linear-gradient(135deg, #000046, #1cb5e0);" onclick="setTheme('ocean')">🌊 Ocean</button>
+                <button class="rainbow-btn" style="background: linear-gradient(135deg, #134e5e, #71b280);" onclick="setTheme('forest')">🌲 Forest</button>
+                <button class="rainbow-btn" style="background: linear-gradient(135deg, #f12711, #f5af19);" onclick="setTheme('lava')">🌋 Lava</button>
+                <button class="rainbow-btn" style="background: var(--rainbow); background-size: 400% 400%; animation: rainbowBg 2s linear infinite;" onclick="setTheme('rainbow')">🌈 Rainbow</button>
+                <button class="rainbow-btn" style="background: linear-gradient(135deg, #0a0a2e, #1a1a4e);" onclick="setTheme('space')">🚀 Space</button>
+                <button class="rainbow-btn" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);" onclick="setTheme('candy')">🍭 Candy</button>
+                <button class="rainbow-btn mega-btn" onclick="setTheme('chaos')">👾🌀 CHAOS MODE 🌀👾</button>
+            </div>
+        </div>
+
+        <!-- SECRET BUTTONS -->
+        <button onclick="SECRET_BUTTON()" style="position: fixed; bottom: 100px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, gold, orange); border: 4px solid white; font-size: 2rem; cursor: pointer; z-index: 9999; animation: pulse 2s infinite;">?</button>
+
+        <button onclick="openSecretRoom()" style="position: fixed; bottom: 100px; left: 20px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3); font-size: 1rem; cursor: pointer; z-index: 9999; opacity: 0.3;">🚪</button>
+
+        <footer class="epic-footer">
+            <p>
+                <span class="footer-emojis">💖</span>
+                <span class="footer-emojis">💎</span>
+                <span class="footer-emojis">✨</span>
+                <span class="footer-emojis">🌈</span>
+                <span class="footer-emojis">🦄</span>
+            </p>
+            <p>Made with ALL THE MAGIC IN THE UNIVERSE!</p>
+            <p style="font-size: 1rem; opacity: 0.8;">Press ↑↑↓↓←→←→BA for a surprise!</p>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // THE MOST EPIC JAVASCRIPT IN THE UNIVERSE
+        // ============================================================
+
+        // ===== GLOBAL STATE =====
+        const state = {
+            clicks: 0,
+            combo: 0,
+            score: 0,
+            magic: 0,
+            level: 1,
+            power: 0,
+            lastClickTime: 0,
+            soundEnabled: true,
+            discoMode: false,
+            nightMode: false,
+            matrixMode: false,
+            weatherMode: false,
+            currentWeather: 'clear',
+            achievements: [],
+            collectibles: new Set(),
+            inventory: ['🪄', '', '', '', '', '', '', ''],
+            konamiProgress: 0,
+            pet: {
+                type: '🐱',
+                name: 'Sparkles',
+                health: 100,
+                happiness: 80,
+                hunger: 60,
+                energy: 90,
+                level: 1,
+                xp: 0
+            },
+            beatPlaying: false,
+            beatPattern: Array(32).fill(false),
+            currentBeat: 0
+        };
+
+        // ===== CONSTANTS =====
+        const COLORS = ['#ff0000', '#ff7f00', '#ffff00', '#00ff00', '#0000ff', '#4b0082', '#9400d3'];
+        const NOTES = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+        const ANIMALS = [
+            ['🐞', '🦀', '🦞', '🐙', '❤️', '🍎', '🍓', '🌹', '🎈', '🔥'],
+            ['🦊', '🐯', '🦁', '🐅', '🧡', '🥕', '🍊', '🎃', '🏀', '🔶'],
+            ['🐥', '🐤', '🌟', '⭐', '💛', '🌻', '🍋', '🍌', '☀️', '⚡'],
+            ['🐸', '🐢', '🦎', '🐊', '💚', '🍀', '🥒', '🥝', '🌲', '🌴'],
+            ['🐳', '🐬', '🦋', '🐟', '💙', '💎', '🌊', '🧊', '🫐', '🌀'],
+            ['🦄', '🔮', '🌙', '💜', '🍇', '👾', '🎵', '☂️', '🌸', '🔯'],
+            ['🦋', '🌸', '🩷', '💖', '💗', '🌺', '🪻', '🍇', '👛', '🎀']
+        ];
+        const ALL_EMOJIS = ['⭐', '🌟', '💫', '✨', '❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '💖', '🎈', '🎉', '🎊', '🦋', '🌸', '🍭', '💎', '👑', '🌈', '☀️', '🌙', '⚡', '🔥', '💥', '🎵', '🎮', '🚀', '🛸', '🪐', '🧚', '🧜', '🦸', '🧙', '👻', '👽', '🤖', '🦄', '🐉', '🦕'];
+        const PETS = ['🐱', '🐶', '🐰', '🦊', '🐼', '🐨', '🦁', '🐯', '🦄', '🐉', '🐲', '🦋', '🐙', '🦑', '🐳', '🦈', '🦖', '🦕', '🦜', '🦚', '🦩', '🐸', '🐢', '🐍', '🦎', '🐊', '🦔', '🐹', '🐭', '🐀', '🦇', '🐺', '🦝', '🦨', '🦡', '🦫', '🦦', '🦥', '🐿️', '🦙', '🦘', '🦬', '🐃', '🐂', '🐄', '🐎', '🐖', '🐏', '🐑', '🐐'];
+        const COLLECTIBLE_ITEMS = ['⭐', '🌟', '💫', '✨', '❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '💖', '💎', '👑', '🏆', '🎖️', '🥇', '🥈', '🥉', '🎪', '🎠', '🎡', '🎢', '🎭', '🎨', '🧩', '🎯', '🎱', '🎰', '🎲', '🃏', '🀄', '🎴', '🔮', '🧿', '🪬', '🧸', '🪆', '🪅', '🎁', '🎀', '🎗️', '🎟️', '🎫', '🧧', '🪭', '🪩', '🪄', '🔑', '🗝️'];
+
+        const ACHIEVEMENTS = [
+            { id: 'first_click', name: 'First Click', desc: 'Click something!', condition: () => state.clicks >= 1 },
+            { id: 'click_10', name: 'Getting Started', desc: '10 clicks!', condition: () => state.clicks >= 10 },
+            { id: 'click_100', name: 'Century', desc: '100 clicks!', condition: () => state.clicks >= 100 },
+            { id: 'click_500', name: 'Click Master', desc: '500 clicks!', condition: () => state.clicks >= 500 },
+            { id: 'click_1000', name: 'LEGENDARY', desc: '1000 clicks!', condition: () => state.clicks >= 1000 },
+            { id: 'combo_5', name: 'Combo Starter', desc: '5x combo!', condition: () => state.combo >= 5 },
+            { id: 'combo_10', name: 'Combo King', desc: '10x combo!', condition: () => state.combo >= 10 },
+            { id: 'combo_25', name: 'COMBO LEGEND', desc: '25x combo!', condition: () => state.combo >= 25 },
+            { id: 'level_5', name: 'Level Up!', desc: 'Reach level 5', condition: () => state.level >= 5 },
+            { id: 'level_10', name: 'High Roller', desc: 'Reach level 10', condition: () => state.level >= 10 },
+            { id: 'score_10000', name: 'Score Hunter', desc: '10,000 points!', condition: () => state.score >= 10000 },
+            { id: 'score_100000', name: 'SCORE MASTER', desc: '100,000 points!', condition: () => state.score >= 100000 },
+            { id: 'pet_evolve', name: 'Evolution!', desc: 'Evolve your pet', condition: () => state.pet.level >= 2 },
+            { id: 'collect_10', name: 'Collector', desc: 'Collect 10 items', condition: () => state.collectibles.size >= 10 },
+            { id: 'secret_found', name: 'Secret Hunter', desc: 'Find a secret!', condition: () => state.achievements.includes('secret_found') },
+            { id: 'konami', name: 'Konami Code!', desc: '↑↑↓↓←→←→BA', condition: () => state.achievements.includes('konami') },
+        ];
+
+        // ===== AUDIO CONTEXT =====
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playNote(freq, duration = 0.3, type = 'sine', volume = 0.3) {
+            if (!state.soundEnabled) return;
+            initAudio();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.frequency.value = freq;
+            osc.type = type;
+
+            gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playChord(freqs) {
+            freqs.forEach((f, i) => setTimeout(() => playNote(f, 0.5), i * 30));
+        }
+
+        function playMelody(notes, delay = 100) {
+            notes.forEach((n, i) => setTimeout(() => playNote(n, 0.2), i * delay));
+        }
+
+        function playDrum(index) {
+            initAudio();
+            const freqs = [100, 200, 400, 600, 300, 150, 500, 350];
+            const types = ['triangle', 'square', 'sine', 'sawtooth', 'triangle', 'square', 'sine', 'sawtooth'];
+            playNote(freqs[index], 0.2, types[index], 0.5);
+
+            const pad = document.querySelectorAll('.drum-pad')[index];
+            pad.classList.add('active');
+            setTimeout(() => pad.classList.remove('active'), 100);
+
+            createSparkles(5);
+        }
+
+        function playPiano(freq) {
+            playNote(freq, 0.8, 'sine', 0.4);
+            createSparkles(3);
+        }
+
+        // ===== UI UPDATES =====
+        function updateStats() {
+            document.getElementById('clicks').textContent = state.clicks;
+            document.getElementById('combo').textContent = state.combo;
+            document.getElementById('score').textContent = state.score.toLocaleString();
+            document.getElementById('magic').textContent = state.magic;
+            document.getElementById('level').textContent = state.level;
+            document.getElementById('achievementCount').textContent = state.achievements.length;
+            document.getElementById('powerValue').textContent = state.power;
+            document.getElementById('powerFill').style.width = state.power + '%';
+
+            // Level up check
+            const levelThreshold = state.level * 1000;
+            if (state.score >= levelThreshold) {
+                state.level++;
+                showAchievement('🎉 LEVEL UP!', `You reached level ${state.level}!`);
+                MEGA_RAINBOW();
+            }
+
+            checkAchievements();
+        }
+
+        function showCombo() {
+            const display = document.getElementById('comboDisplay');
+            display.textContent = state.combo + 'x COMBO!';
+            display.classList.remove('show');
+            void display.offsetWidth;
+            display.classList.add('show');
+            setTimeout(() => display.classList.remove('show'), 1000);
+        }
+
+        function showAchievement(title, text) {
+            const popup = document.getElementById('achievement');
+            document.getElementById('achievementTitle').textContent = title;
+            document.getElementById('achievementText').textContent = text;
+            popup.classList.add('show');
+
+            playMelody([523.25, 659.25, 783.99, 1046.50]);
+            launchFireworks(5);
+
+            setTimeout(() => popup.classList.remove('show'), 3000);
+        }
+
+        function checkAchievements() {
+            ACHIEVEMENTS.forEach(a => {
+                if (!state.achievements.includes(a.id) && a.condition()) {
+                    state.achievements.push(a.id);
+                    showAchievement(`🏆 ${a.name}`, a.desc);
+                    unlockCollectible();
+                }
+            });
+        }
+
+        function unlockCollectible() {
+            const available = COLLECTIBLE_ITEMS.filter(item => !state.collectibles.has(item));
+            if (available.length > 0) {
+                const newItem = available[Math.floor(Math.random() * available.length)];
+                state.collectibles.add(newItem);
+                updateCollectiblesGrid();
+            }
+        }
+
+        function updateCollectiblesGrid() {
+            const grid = document.getElementById('collectiblesGrid');
+            grid.innerHTML = '';
+
+            COLLECTIBLE_ITEMS.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'collectible' + (state.collectibles.has(item) ? '' : ' locked');
+                div.textContent = item;
+                if (state.collectibles.has(item)) {
+                    div.onclick = () => {
+                        createSparkles(10);
+                        playNote(523.25);
+                    };
+                }
+                grid.appendChild(div);
+            });
+
+            document.getElementById('collectedCount').textContent = state.collectibles.size;
+            document.getElementById('totalCollectibles').textContent = COLLECTIBLE_ITEMS.length;
+        }
+
+        // ===== TABS =====
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            event.target.classList.add('active');
+            playNote(440, 0.1);
+        }
+
+        function showGame(gameId) {
+            document.querySelectorAll('[id^="game-"]').forEach(g => g.style.display = 'none');
+            document.getElementById('game-' + gameId).style.display = 'block';
+            document.querySelectorAll('#tab-games .tabs .tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // ===== MAIN COLOR CLICK =====
+        function colorClick(name, color, index) {
+            const now = Date.now();
+            state.clicks++;
+
+            // Combo system
+            if (now - state.lastClickTime < 1500) {
+                state.combo++;
+                if (state.combo % 5 === 0) showCombo();
+            } else {
+                state.combo = 1;
+            }
+            state.lastClickTime = now;
+
+            // Score
+            state.score += 10 * state.combo * state.level;
+            state.magic += state.combo;
+            state.power = Math.min(100, state.power + 5 + state.combo);
+
+            // Display
+            const display = document.getElementById('colorDisplay');
+            const animals = ANIMALS[index];
+            const animal = animals[Math.floor(Math.random() * animals.length)];
+            display.style.backgroundColor = color;
+            display.innerHTML = `<span class="animal-display">${animal}</span><span>${name}!</span>`;
+
+            // Effects
+            playNote(NOTES[index]);
+            flashScreen(color);
+            createRipple(window.innerWidth / 2, window.innerHeight / 2, color);
+            launchFireworks(2 + Math.min(state.combo, 10));
+            makeItRain(10 + state.combo * 3);
+            createConfetti(20 + state.combo * 5);
+            createSparkles(15);
+
+            // Random bonuses
+            if (Math.random() < 0.3) createLightning();
+            if (Math.random() < 0.2) spawnCreature();
+            if (Math.random() < 0.15) launchRocket();
+            if (state.combo >= 10) document.body.classList.add('shake');
+
+            setTimeout(() => document.body.classList.remove('shake'), 300);
+
+            updateStats();
+        }
+
+        function clickOrb() {
+            const colors = ['#ff00ff', '#00ffff', '#ffff00', '#ff0000', '#00ff00'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            colorClick('MAGIC', color, Math.floor(Math.random() * 7));
+        }
+
+        function titleClick() {
+            MEGA_RAINBOW();
+            playChord(NOTES);
+        }
+
+        // ===== VISUAL EFFECTS =====
+        function flashScreen(color) {
+            const flash = document.getElementById('screenFlash');
+            flash.style.backgroundColor = color;
+            flash.style.opacity = '0.5';
+            setTimeout(() => flash.style.opacity = '0', 100);
+        }
+
+        function createRipple(x, y, color) {
+            const ripple = document.createElement('div');
+            ripple.className = 'click-ripple';
+            ripple.style.cssText = `
+                position: fixed;
+                left: ${x}px;
+                top: ${y}px;
+                width: 0;
+                height: 0;
+                border: 4px solid ${color};
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9000;
+                animation: rippleExpand 0.8s ease-out forwards;
+            `;
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 800);
+        }
+
+        function launchFireworks(count = 5) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * (window.innerHeight * 0.6);
+                    createFirework(x, y);
+                }, i * 100);
+            }
+        }
+
+        function createFirework(x, y) {
+            const container = document.createElement('div');
+            container.style.cssText = `position: fixed; left: ${x}px; top: ${y}px; pointer-events: none; z-index: 1000;`;
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                const angle = (i / 30) * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+                particle.className = 'firework';
+                particle.style.cssText = `
+                    background: ${color};
+                    box-shadow: 0 0 10px ${color};
+                    --tx: ${Math.cos(angle) * distance}px;
+                    --ty: ${Math.sin(angle) * distance}px;
+                    animation: explodeParticle 1s ease-out forwards;
+                `;
+                container.appendChild(particle);
+            }
+
+            document.getElementById('effects').appendChild(container);
+            playNote(200 + Math.random() * 400, 0.15, 'triangle');
+            setTimeout(() => container.remove(), 1000);
+        }
+
+        function makeItRain(count = 30) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'rain-emoji';
+                    emoji.textContent = ALL_EMOJIS[Math.floor(Math.random() * ALL_EMOJIS.length)];
+                    emoji.style.cssText = `
+                        position: fixed;
+                        left: ${Math.random() * 100}%;
+                        top: -50px;
+                        font-size: ${1.5 + Math.random() * 2}rem;
+                        pointer-events: none;
+                        z-index: 500;
+                        animation: fall ${2 + Math.random() * 2}s linear forwards;
+                    `;
+                    document.body.appendChild(emoji);
+                    setTimeout(() => emoji.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        function createConfetti(count = 50) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.cssText = `
+                        position: fixed;
+                        left: ${Math.random() * 100}%;
+                        top: -20px;
+                        width: ${5 + Math.random() * 10}px;
+                        height: ${5 + Math.random() * 10}px;
+                        background: ${COLORS[Math.floor(Math.random() * COLORS.length)]};
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+                        pointer-events: none;
+                        z-index: 600;
+                        animation: fall ${2 + Math.random() * 2}s linear forwards;
+                        transform: rotate(${Math.random() * 360}deg);
+                    `;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 20);
+            }
+        }
+
+        function createSparkles(count = 10) {
+            for (let i = 0; i < count; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = ['✨', '⭐', '💫', '🌟'][Math.floor(Math.random() * 4)];
+                sparkle.style.cssText = `
+                    position: fixed;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    font-size: ${1 + Math.random()}rem;
+                    pointer-events: none;
+                    z-index: 700;
+                    animation: explode 1s ease-out forwards;
+                `;
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        function createLightning() {
+            const lightning = document.createElement('div');
+            lightning.textContent = '⚡';
+            lightning.style.cssText = `
+                position: fixed;
+                left: ${10 + Math.random() * 80}%;
+                top: ${Math.random() * 30}%;
+                font-size: 8rem;
+                pointer-events: none;
+                z-index: 800;
+                animation: lightning 0.5s forwards;
+            `;
+            document.body.appendChild(lightning);
+            playNote(80, 0.2, 'sawtooth', 0.5);
+            document.body.classList.add('shake');
+            setTimeout(() => {
+                lightning.remove();
+                document.body.classList.remove('shake');
+            }, 500);
+        }
+
+        function spawnCreature() {
+            const creatures = ['🦄', '🐉', '🦋', '🧚', '🦅', '🦜', '🐲', '🦕', '🦖', '🛸', '👽', '🤖', '👻', '🧙'];
+            const creature = creatures[Math.floor(Math.random() * creatures.length)];
+
+            const el = document.createElement('div');
+            el.className = 'creature';
+            el.textContent = creature;
+            el.style.cssText = `
+                left: -100px;
+                top: ${20 + Math.random() * 60}%;
+                animation: flyAcross ${4 + Math.random() * 4}s linear forwards;
+            `;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 10000);
+        }
+
+        function launchRocket() {
+            const rocket = document.createElement('div');
+            rocket.className = 'creature';
+            rocket.textContent = '🚀';
+            rocket.style.cssText = `
+                left: ${10 + Math.random() * 80}%;
+                bottom: -100px;
+                animation: flyUp 3s ease-in forwards;
+            `;
+            document.body.appendChild(rocket);
+            playNote(200, 1, 'sawtooth', 0.3);
+            setTimeout(() => rocket.remove(), 3000);
+        }
+
+        // ===== MEGA EFFECTS =====
+        function MEGA_RAINBOW() {
+            playMelody(NOTES);
+
+            for (let i = 0; i < 7; i++) {
+                setTimeout(() => {
+                    flashScreen(COLORS[i]);
+                    playNote(NOTES[i]);
+                    launchFireworks(3);
+                    makeItRain(20);
+                    createConfetti(30);
+                    createSparkles(20);
+                    if (Math.random() > 0.5) createLightning();
+                }, i * 150);
+            }
+
+            setTimeout(() => {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(spawnCreature, i * 200);
+                }
+            }, 1200);
+
+            state.score += 1000 * state.level;
+            state.magic += 100;
+            updateStats();
+        }
+
+        function SUPERNOVA() {
+            const supernova = document.createElement('div');
+            supernova.style.cssText = `
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                width: 20px;
+                height: 20px;
+                background: white;
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9500;
+                animation: supernova 2s ease-out forwards;
+                box-shadow: 0 0 100px white, 0 0 200px yellow, 0 0 300px orange;
+            `;
+            document.body.appendChild(supernova);
+
+            playNote(1000, 2, 'sine', 0.5);
+
+            setTimeout(() => {
+                flashScreen('#ffffff');
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => launchFireworks(3), i * 50);
+                }
+                createConfetti(200);
+                makeItRain(100);
+            }, 500);
+
+            setTimeout(() => supernova.remove(), 2000);
+
+            state.score += 5000 * state.level;
+            state.magic += 500;
+            updateStats();
+        }
+
+        function GALAXY_MODE() {
+            for (let i = 0; i < 3; i++) {
+                const galaxy = document.createElement('div');
+                galaxy.className = 'galaxy';
+                galaxy.style.cssText = `
+                    left: ${Math.random() * 80}%;
+                    top: ${Math.random() * 80}%;
+                    animation-duration: ${15 + Math.random() * 10}s;
+                `;
+                document.body.appendChild(galaxy);
+                setTimeout(() => galaxy.remove(), 30000);
+            }
+
+            // Spawn planets
+            const planets = ['🪐', '🌍', '🌙', '☀️', '⭐', '🌟'];
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const planet = document.createElement('div');
+                    planet.textContent = planets[Math.floor(Math.random() * planets.length)];
+                    planet.style.cssText = `
+                        position: fixed;
+                        left: ${Math.random() * 100}%;
+                        top: ${Math.random() * 100}%;
+                        font-size: ${2 + Math.random() * 3}rem;
+                        pointer-events: none;
+                        z-index: 100;
+                        animation: float ${3 + Math.random() * 5}s ease-in-out infinite;
+                    `;
+                    document.body.appendChild(planet);
+                    setTimeout(() => planet.remove(), 20000);
+                }, i * 200);
+            }
+
+            playChord([196, 246.94, 293.66, 392]);
+            state.score += 3000 * state.level;
+            updateStats();
+        }
+
+        function ULTIMATE_CHAOS() {
+            document.body.classList.add('shake');
+
+            const chaosInterval = setInterval(() => {
+                if (Math.random() < 0.3) launchFireworks(2);
+                if (Math.random() < 0.3) createLightning();
+                if (Math.random() < 0.4) makeItRain(5);
+                if (Math.random() < 0.2) spawnCreature();
+                if (Math.random() < 0.3) launchRocket();
+                if (Math.random() < 0.5) createSparkles(5);
+                if (Math.random() < 0.3) flashScreen(COLORS[Math.floor(Math.random() * COLORS.length)]);
+                if (Math.random() < 0.2) playNote(NOTES[Math.floor(Math.random() * NOTES.length)], 0.1);
+            }, 100);
+
+            setTimeout(() => {
+                clearInterval(chaosInterval);
+                document.body.classList.remove('shake');
+            }, 10000);
+
+            state.score += 10000;
+            updateStats();
+        }
+
+        function SECRET_BUTTON() {
+            showAchievement('🎊 SECRET FOUND!', 'You found the secret button!');
+            if (!state.achievements.includes('secret_found')) {
+                state.achievements.push('secret_found');
+            }
+
+            MEGA_RAINBOW();
+            setTimeout(SUPERNOVA, 2000);
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(spawnCreature, i * 100);
+            }
+
+            state.score += 50000;
+            unlockCollectible();
+            unlockCollectible();
+            unlockCollectible();
+            updateStats();
+        }
+
+        // ===== PORTAL & BLACK HOLE =====
+        function spawnPortal() {
+            const portal = document.createElement('div');
+            portal.className = 'portal';
+            portal.style.cssText = `
+                left: ${Math.random() * 60 + 20}%;
+                top: ${Math.random() * 60 + 20}%;
+            `;
+            portal.onclick = () => {
+                MEGA_RAINBOW();
+                portal.remove();
+                state.score += 2000;
+                updateStats();
+            };
+            document.body.appendChild(portal);
+            setTimeout(() => portal.remove(), 15000);
+        }
+
+        function spawnBlackHole() {
+            const hole = document.createElement('div');
+            hole.className = 'black-hole';
+            hole.style.cssText = `
+                left: ${Math.random() * 60 + 20}%;
+                top: ${Math.random() * 60 + 20}%;
+            `;
+            hole.onclick = () => {
+                SUPERNOVA();
+                hole.remove();
+            };
+            document.body.appendChild(hole);
+            setTimeout(() => hole.remove(), 20000);
+        }
+
+        // ===== TOGGLES =====
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('soundBtn').classList.toggle('active', state.soundEnabled);
+        }
+
+        function toggleDisco() {
+            state.discoMode = !state.discoMode;
+            document.body.classList.toggle('disco-mode', state.discoMode);
+            document.getElementById('discoBall').classList.toggle('active', state.discoMode);
+            document.getElementById('discoBtn').classList.toggle('active', state.discoMode);
+        }
+
+        function toggleNight() {
+            state.nightMode = !state.nightMode;
+            document.body.classList.toggle('night-mode', state.nightMode);
+            document.getElementById('nightBtn').classList.toggle('active', state.nightMode);
+        }
+
+        function toggleMatrix() {
+            state.matrixMode = !state.matrixMode;
+            document.body.classList.toggle('matrix-mode', state.matrixMode);
+            document.getElementById('matrixBtn').classList.toggle('active', state.matrixMode);
+
+            if (state.matrixMode) {
+                startMatrix();
+            }
+        }
+
+        function startMatrix() {
+            if (!state.matrixMode) return;
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    if (!state.matrixMode) return;
+
+                    const col = document.createElement('div');
+                    col.className = 'matrix-column';
+                    col.style.left = Math.random() * 100 + '%';
+                    col.style.animationDuration = (5 + Math.random() * 10) + 's';
+                    col.textContent = Array(30).fill(0).map(() =>
+                        String.fromCharCode(0x30A0 + Math.random() * 96)
+                    ).join('');
+                    document.body.appendChild(col);
+                    setTimeout(() => col.remove(), 15000);
+                }, i * 200);
+            }
+
+            setTimeout(startMatrix, 5000);
+        }
+
+        function toggleWeather() {
+            state.weatherMode = !state.weatherMode;
+            document.getElementById('weatherBtn').classList.toggle('active', state.weatherMode);
+
+            if (state.weatherMode) {
+                const weathers = ['rain', 'snow', 'storm'];
+                state.currentWeather = weathers[Math.floor(Math.random() * weathers.length)];
+                startWeather();
+            }
+        }
+
+        function startWeather() {
+            if (!state.weatherMode) return;
+
+            const weather = document.getElementById('weather');
+
+            if (state.currentWeather === 'rain') {
+                for (let i = 0; i < 20; i++) {
+                    const drop = document.createElement('div');
+                    drop.className = 'rain-drop';
+                    drop.style.left = Math.random() * 100 + '%';
+                    drop.style.animationDuration = (0.5 + Math.random() * 0.5) + 's';
+                    weather.appendChild(drop);
+                    setTimeout(() => drop.remove(), 2000);
+                }
+            } else if (state.currentWeather === 'snow') {
+                for (let i = 0; i < 10; i++) {
+                    const flake = document.createElement('div');
+                    flake.className = 'snow-flake';
+                    flake.textContent = ['❄️', '❅', '❆', '✨'][Math.floor(Math.random() * 4)];
+                    flake.style.left = Math.random() * 100 + '%';
+                    flake.style.fontSize = (1 + Math.random()) + 'rem';
+                    flake.style.animationDuration = (3 + Math.random() * 3) + 's';
+                    weather.appendChild(flake);
+                    setTimeout(() => flake.remove(), 8000);
+                }
+            } else if (state.currentWeather === 'storm') {
+                if (Math.random() < 0.1) createLightning();
+                for (let i = 0; i < 30; i++) {
+                    const drop = document.createElement('div');
+                    drop.className = 'rain-drop';
+                    drop.style.left = Math.random() * 100 + '%';
+                    drop.style.animationDuration = (0.3 + Math.random() * 0.3) + 's';
+                    drop.style.transform = 'rotate(15deg)';
+                    weather.appendChild(drop);
+                    setTimeout(() => drop.remove(), 1500);
+                }
+            }
+
+            setTimeout(startWeather, 100);
+        }
+
+        function setTheme(theme) {
+            document.body.className = '';
+
+            if (theme === 'chaos') {
+                ULTIMATE_CHAOS();
+                return;
+            }
+
+            if (theme !== 'rainbow') {
+                document.body.classList.add(theme + '-mode');
+            }
+
+            playNote(523.25, 0.3);
+            createSparkles(20);
+        }
+
+        // ===== PET SYSTEM =====
+        function updatePet() {
+            const pet = state.pet;
+            document.getElementById('petDisplay').textContent = pet.type;
+            document.getElementById('petName').textContent = pet.name + (pet.level > 1 ? ` (Lv.${pet.level})` : '');
+
+            let mood = 'Happy 😊';
+            let animation = 'happy';
+
+            if (pet.happiness < 30) { mood = 'Sad 😢'; animation = ''; }
+            else if (pet.energy < 20) { mood = 'Sleepy 😴'; animation = 'sleeping'; }
+            else if (pet.hunger < 30) { mood = 'Hungry 🍕'; animation = ''; }
+            else if (pet.happiness > 80) { mood = 'Excited 🎉'; animation = 'excited'; }
+
+            document.getElementById('petMood').textContent = 'Mood: ' + mood;
+
+            const display = document.getElementById('petDisplay');
+            display.className = 'pet-display ' + animation;
+
+            document.getElementById('petHealth').style.width = pet.health + '%';
+            document.getElementById('petHappiness').style.width = pet.happiness + '%';
+            document.getElementById('petHunger').style.width = pet.hunger + '%';
+            document.getElementById('petEnergy').style.width = pet.energy + '%';
+        }
+
+        function feedPet() {
+            state.pet.hunger = Math.min(100, state.pet.hunger + 30);
+            state.pet.happiness = Math.min(100, state.pet.happiness + 5);
+            state.pet.xp += 10;
+            playNote(440, 0.2);
+            createSparkles(5);
+            updatePet();
+            checkPetLevelUp();
+        }
+
+        function playWithPet() {
+            state.pet.happiness = Math.min(100, state.pet.happiness + 20);
+            state.pet.energy = Math.max(0, state.pet.energy - 15);
+            state.pet.hunger = Math.max(0, state.pet.hunger - 10);
+            state.pet.xp += 20;
+            playNote(523.25, 0.2);
+            createSparkles(10);
+            updatePet();
+            checkPetLevelUp();
+        }
+
+        function petPet() {
+            state.pet.happiness = Math.min(100, state.pet.happiness + 10);
+            state.pet.xp += 5;
+            playNote(659.25, 0.15);
+            createSparkles(5);
+
+            const display = document.getElementById('petDisplay');
+            display.style.transform = 'scale(1.3)';
+            setTimeout(() => display.style.transform = '', 200);
+
+            updatePet();
+            checkPetLevelUp();
+        }
+
+        function sleepPet() {
+            state.pet.energy = Math.min(100, state.pet.energy + 40);
+            state.pet.health = Math.min(100, state.pet.health + 10);
+            playNote(261.63, 0.5);
+            updatePet();
+        }
+
+        function evolvePet() {
+            if (state.pet.xp >= state.pet.level * 100) {
+                state.pet.level++;
+                state.pet.xp = 0;
+                showAchievement('✨ PET EVOLVED!', `${state.pet.name} reached level ${state.pet.level}!`);
+                MEGA_RAINBOW();
+                updatePet();
+            } else {
+                const needed = state.pet.level * 100 - state.pet.xp;
+                alert(`Need ${needed} more XP to evolve!`);
+            }
+        }
+
+        function changePet() {
+            const newPet = PETS[Math.floor(Math.random() * PETS.length)];
+            state.pet.type = newPet;
+            playNote(440, 0.2);
+            createSparkles(15);
+            updatePet();
+        }
+
+        function checkPetLevelUp() {
+            if (state.pet.xp >= state.pet.level * 100) {
+                document.querySelector('.pet-btn:nth-child(5)').style.animation = 'pulse 0.5s infinite';
+            }
+        }
+
+        // Pet stats decay
+        setInterval(() => {
+            state.pet.hunger = Math.max(0, state.pet.hunger - 1);
+            state.pet.energy = Math.max(0, state.pet.energy - 0.5);
+            state.pet.happiness = Math.max(0, state.pet.happiness - 0.3);
+            if (state.pet.hunger < 20 || state.pet.energy < 20) {
+                state.pet.health = Math.max(0, state.pet.health - 0.5);
+            }
+            updatePet();
+        }, 10000);
+
+        // ===== BEAT SEQUENCER =====
+        function initBeatSequencer() {
+            const grid = document.getElementById('beatSequencer');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < 32; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'beat-cell';
+                cell.onclick = () => {
+                    state.beatPattern[i] = !state.beatPattern[i];
+                    cell.classList.toggle('active', state.beatPattern[i]);
+                    if (state.beatPattern[i]) playNote(NOTES[i % 8], 0.1);
+                };
+                grid.appendChild(cell);
+            }
+        }
+
+        function toggleBeat() {
+            state.beatPlaying = !state.beatPlaying;
+            if (state.beatPlaying) playBeat();
+        }
+
+        function playBeat() {
+            if (!state.beatPlaying) return;
+
+            const cells = document.querySelectorAll('.beat-cell');
+            cells.forEach(c => c.classList.remove('playing'));
+
+            if (state.beatPattern[state.currentBeat]) {
+                playNote(NOTES[state.currentBeat % 8], 0.15, 'square');
+                cells[state.currentBeat].classList.add('playing');
+            }
+
+            cells[state.currentBeat].style.background = state.beatPattern[state.currentBeat] ? '#ff00ff' : 'rgba(255,255,255,0.3)';
+            setTimeout(() => {
+                cells[state.currentBeat].style.background = state.beatPattern[state.currentBeat] ? 'var(--neon-pink)' : 'rgba(255,255,255,0.1)';
+            }, 100);
+
+            state.currentBeat = (state.currentBeat + 1) % 32;
+            setTimeout(playBeat, 150);
+        }
+
+        function clearBeat() {
+            state.beatPattern = Array(32).fill(false);
+            document.querySelectorAll('.beat-cell').forEach(c => c.classList.remove('active'));
+        }
+
+        function randomBeat() {
+            state.beatPattern = Array(32).fill(0).map(() => Math.random() > 0.7);
+            document.querySelectorAll('.beat-cell').forEach((c, i) => {
+                c.classList.toggle('active', state.beatPattern[i]);
+            });
+        }
+
+        // ===== GAMES =====
+        let catchGameInterval;
+        let catchScore = 0;
+
+        function startCatchGame() {
+            catchScore = 0;
+            document.getElementById('catchScore').textContent = '0';
+            clearInterval(catchGameInterval);
+
+            const area = document.getElementById('catchArea');
+            area.querySelectorAll('.catch-target').forEach(t => t.remove());
+
+            catchGameInterval = setInterval(() => {
+                const target = document.createElement('div');
+                target.className = 'catch-target';
+                target.textContent = ALL_EMOJIS[Math.floor(Math.random() * ALL_EMOJIS.length)];
+                target.style.left = Math.random() * 80 + 10 + '%';
+                target.style.top = Math.random() * 70 + 15 + '%';
+
+                target.onclick = () => {
+                    catchScore += 10;
+                    document.getElementById('catchScore').textContent = catchScore;
+                    playNote(523.25, 0.1);
+                    target.remove();
+                    state.score += 10;
+                    updateStats();
+                };
+
+                area.appendChild(target);
+                setTimeout(() => target.remove(), 2000);
+            }, 500);
+
+            setTimeout(() => {
+                clearInterval(catchGameInterval);
+                showAchievement('🎯 Game Over!', `You scored ${catchScore} points!`);
+                state.score += catchScore;
+                updateStats();
+            }, 30000);
+        }
+
+        // Memory Game
+        let memoryCards = [];
+        let flippedCards = [];
+        let memoryMatches = 0;
+
+        function startMemoryGame() {
+            memoryMatches = 0;
+            flippedCards = [];
+
+            const emojis = ALL_EMOJIS.slice(0, 8);
+            memoryCards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+
+            memoryCards.forEach((emoji, i) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = i;
+                card.dataset.emoji = emoji;
+                card.onclick = () => flipCard(card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+            card.classList.add('flipped');
+            card.textContent = card.dataset.emoji;
+            flippedCards.push(card);
+            playNote(440, 0.1);
+
+            if (flippedCards.length === 2) {
+                setTimeout(checkMatch, 500);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                memoryMatches++;
+                playNote(523.25, 0.2);
+                state.score += 50;
+
+                if (memoryMatches === 8) {
+                    showAchievement('🧠 Memory Master!', 'You found all pairs!');
+                    state.score += 500;
+                    updateStats();
+                }
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.textContent = '';
+                card2.textContent = '';
+                playNote(200, 0.2);
+            }
+
+            flippedCards = [];
+            updateStats();
+        }
+
+        // Clicker Game
+        let clickerCount = 0;
+        let clickerActive = false;
+        let clickerTimer;
+
+        function startClickerGame() {
+            clickerCount = 0;
+            clickerActive = true;
+            document.getElementById('clickerScore').textContent = '0 clicks';
+
+            let timeLeft = 10;
+            document.getElementById('clickerTimer').textContent = '10.00s';
+
+            clickerTimer = setInterval(() => {
+                timeLeft -= 0.01;
+                document.getElementById('clickerTimer').textContent = timeLeft.toFixed(2) + 's';
+
+                if (timeLeft <= 0) {
+                    clearInterval(clickerTimer);
+                    clickerActive = false;
+                    showAchievement('👆 Clicker Results!', `${clickerCount} clicks in 10 seconds!`);
+                    state.score += clickerCount * 5;
+                    updateStats();
+                }
+            }, 10);
+        }
+
+        function clickerClick() {
+            if (!clickerActive) return;
+            clickerCount++;
+            document.getElementById('clickerScore').textContent = clickerCount + ' clicks';
+            playNote(300 + clickerCount * 5, 0.05);
+        }
+
+        // Reaction Game
+        let reactionStart;
+        let reactionTimeout;
+        let reactionActive = false;
+
+        function startReactionGame() {
+            const area = document.getElementById('reactionArea');
+            area.style.background = '#ff4444';
+            area.innerHTML = '<span style="font-size: 2rem; color: white;">Wait for green...</span>';
+            reactionActive = false;
+
+            clearTimeout(reactionTimeout);
+            reactionTimeout = setTimeout(() => {
+                area.style.background = '#44ff44';
+                area.innerHTML = '<span style="font-size: 2rem; color: white;">CLICK NOW!</span>';
+                reactionStart = Date.now();
+                reactionActive = true;
+            }, 2000 + Math.random() * 3000);
+        }
+
+        function reactionClick() {
+            if (!reactionActive) {
+                if (reactionStart === undefined) return;
+                document.getElementById('reactionResult').textContent = 'Too early! Try again.';
+                startReactionGame();
+                return;
+            }
+
+            const time = Date.now() - reactionStart;
+            document.getElementById('reactionResult').textContent = `${time}ms!`;
+            reactionActive = false;
+
+            if (time < 200) {
+                showAchievement('⚡ Lightning Fast!', `${time}ms reaction time!`);
+                state.score += 500;
+            } else if (time < 300) {
+                state.score += 200;
+            } else {
+                state.score += 50;
+            }
+
+            playNote(523.25, 0.2);
+            updateStats();
+        }
+
+        // ===== SECRET ROOM =====
+        function openSecretRoom() {
+            document.getElementById('secretRoom').classList.add('active');
+
+            const content = document.getElementById('secretContent');
+            content.innerHTML = `
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 30px;">
+                    <button class="rainbow-btn" onclick="SUPERNOVA()">⭐ Supernova</button>
+                    <button class="rainbow-btn" onclick="spawnPortal()">🌀 Portal</button>
+                    <button class="rainbow-btn" onclick="spawnBlackHole()">🕳️ Black Hole</button>
+                    <button class="rainbow-btn" onclick="GALAXY_MODE()">🌌 Galaxy</button>
+                    <button class="rainbow-btn mega-btn" onclick="unlockAllCollectibles()">💎 UNLOCK ALL</button>
+                </div>
+            `;
+
+            if (!state.achievements.includes('secret_found')) {
+                state.achievements.push('secret_found');
+                showAchievement('🚪 Secret Room!', 'You found the hidden dimension!');
+            }
+        }
+
+        function closeSecretRoom() {
+            document.getElementById('secretRoom').classList.remove('active');
+        }
+
+        function unlockAllCollectibles() {
+            COLLECTIBLE_ITEMS.forEach(item => state.collectibles.add(item));
+            updateCollectiblesGrid();
+            showAchievement('💎 EVERYTHING UNLOCKED!', 'You got all collectibles!');
+            SUPERNOVA();
+        }
+
+        // ===== INVENTORY =====
+        function useItem(slot) {
+            const item = state.inventory[slot];
+            if (!item) return;
+
+            if (item === '🪄') {
+                MEGA_RAINBOW();
+            }
+
+            playNote(523.25, 0.2);
+        }
+
+        // ===== CURSOR TRAIL =====
+        let lastTrailTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTrailTime < 30) return;
+            lastTrailTime = now;
+
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.textContent = ['✨', '⭐', '💫', '🌟', '💖'][Math.floor(Math.random() * 5)];
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 1000);
+        });
+
+        // ===== CLICK ANYWHERE =====
+        document.addEventListener('click', (e) => {
+            initAudio();
+            createRipple(e.clientX, e.clientY, COLORS[Math.floor(Math.random() * COLORS.length)]);
+        });
+
+        // ===== KONAMI CODE =====
+        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+
+        // ===== TYPING SYSTEM =====
+        let typedText = '';
+        let typingTimeout = null;
+        let lastTypedWord = '';
+        const specialWords = {
+            'rainbow': () => MEGA_RAINBOW(),
+            'boom': () => SUPERNOVA(),
+            'chaos': () => ULTIMATE_CHAOS(),
+            'galaxy': () => GALAXY_MODE(),
+            'disco': () => toggleDisco(),
+            'night': () => toggleNight(),
+            'matrix': () => toggleMatrix(),
+            'snow': () => toggleWeather(),
+            'portal': () => spawnPortal(),
+            'magic': () => { createSparkles(50); makeItRain(50); },
+            'love': () => { for(let i=0;i<20;i++) setTimeout(()=>createHeartExplosion(), i*100); },
+            'fire': () => { for(let i=0;i<10;i++) setTimeout(createLightning, i*200); },
+            'party': () => { toggleDisco(); launchFireworks(20); createConfetti(200); },
+            'unicorn': () => { for(let i=0;i<10;i++) setTimeout(spawnCreature, i*300); },
+            'secret': () => openSecretRoom(),
+            'pet': () => { showTab('pet'); document.querySelector('[onclick="showTab(\'pet\')"]').classList.add('active'); },
+            'music': () => { showTab('music'); document.querySelector('[onclick="showTab(\'music\')"]').classList.add('active'); },
+            'game': () => { showTab('games'); document.querySelector('[onclick="showTab(\'games\')"]').classList.add('active'); },
+            'clear': () => { typedText = ''; updateTypingDisplay(); },
+            'hello': () => showAchievement('👋 HELLO!', 'Welcome to the magic!'),
+            'wow': () => { MEGA_RAINBOW(); showAchievement('🤩 WOW!', 'You said the magic word!'); },
+        };
+
+        function createHeartExplosion() {
+            const hearts = ['❤️', '🧡', '💛', '💚', '💙', '💜', '💖', '💗', '💝'];
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.cssText = `
+                    position: fixed;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    font-size: ${2 + Math.random() * 3}rem;
+                    pointer-events: none;
+                    z-index: 7000;
+                    animation: explode 1s ease-out forwards;
+                `;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        function updateTypingDisplay() {
+            const display = document.getElementById('typedText');
+            display.innerHTML = typedText.split('').map((char, i) =>
+                `<span class="typed-char" style="animation-delay: ${i * 0.02}s; color: ${COLORS[i % COLORS.length]}">${char === ' ' ? '&nbsp;' : char}</span>`
+            ).join('') + '<span class="typing-cursor"></span>';
+        }
+
+        function createFloatingLetter(char, x, y) {
+            const letter = document.createElement('div');
+            letter.className = 'floating-letter';
+            letter.textContent = char;
+            letter.style.left = x + 'px';
+            letter.style.top = y + 'px';
+            letter.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+            document.body.appendChild(letter);
+            setTimeout(() => letter.remove(), 3000);
+        }
+
+        function checkSpecialWord() {
+            const words = typedText.toLowerCase().split(' ');
+            const lastWord = words[words.length - 1];
+
+            if (specialWords[lastWord] && lastWord !== lastTypedWord) {
+                lastTypedWord = lastWord;
+                specialWords[lastWord]();
+
+                // Word explosion effect
+                const explosion = document.createElement('div');
+                explosion.className = 'word-explosion';
+                explosion.textContent = lastWord.toUpperCase() + '!';
+                explosion.style.left = '50%';
+                explosion.style.top = '60%';
+                explosion.style.transform = 'translateX(-50%)';
+                explosion.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+                document.body.appendChild(explosion);
+                setTimeout(() => explosion.remove(), 1000);
+
+                playChord([523.25, 659.25, 783.99]);
+            }
+        }
+
+        function handleKeyDown(e) {
+            // Konami code check
+            if (e.code === konamiCode[state.konamiProgress]) {
+                state.konamiProgress++;
+                if (state.konamiProgress === konamiCode.length) {
+                    state.konamiProgress = 0;
+                    if (!state.achievements.includes('konami')) {
+                        state.achievements.push('konami');
+                    }
+                    document.body.classList.add('konami-mode');
+                    showAchievement('🎮 KONAMI CODE!', '↑↑↓↓←→←→BA activated!');
+                    ULTIMATE_CHAOS();
+                    setTimeout(() => document.body.classList.remove('konami-mode'), 10000);
+                }
+            } else if (!e.code.startsWith('Arrow')) {
+                state.konamiProgress = 0;
+            }
+
+            // Skip if typing in an input/textarea
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            // Handle typing
+            if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+                // Regular character
+                typedText += e.key;
+                updateTypingDisplay();
+
+                // Create floating letter at random position
+                createFloatingLetter(e.key,
+                    window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+                    window.innerHeight / 2
+                );
+
+                // Play note based on character
+                const charCode = e.key.toLowerCase().charCodeAt(0);
+                const noteIndex = (charCode - 97) % NOTES.length;
+                if (noteIndex >= 0) playNote(NOTES[noteIndex], 0.15);
+
+                // Sparkles
+                createSparkles(3);
+
+                // Check for special words on space
+                if (e.key === ' ') {
+                    checkSpecialWord();
+                    lastTypedWord = '';
+                }
+
+                // Clear text after inactivity
+                clearTimeout(typingTimeout);
+                typingTimeout = setTimeout(() => {
+                    checkSpecialWord(); // Check last word before clearing
+                    typedText = '';
+                    updateTypingDisplay();
+                    lastTypedWord = '';
+                }, 5000);
+
+            } else if (e.key === 'Backspace') {
+                typedText = typedText.slice(0, -1);
+                updateTypingDisplay();
+                playNote(200, 0.1);
+            } else if (e.key === 'Enter') {
+                checkSpecialWord();
+                // Big effect on enter
+                if (typedText.length > 0) {
+                    launchFireworks(Math.min(typedText.length, 10));
+                    createConfetti(typedText.length * 5);
+
+                    // Show the typed text as achievement
+                    if (typedText.length >= 3) {
+                        showAchievement('✨ ' + typedText.toUpperCase() + ' ✨', 'You typed something awesome!');
+                    }
+                }
+                typedText = '';
+                updateTypingDisplay();
+                lastTypedWord = '';
+            } else if (e.key === 'Escape') {
+                typedText = '';
+                updateTypingDisplay();
+                lastTypedWord = '';
+            }
+        }
+
+        // Listen on window for keyboard input
+        window.addEventListener('keydown', handleKeyDown);
+
+        // ===== BACKGROUND AMBIENCE =====
+        setInterval(() => {
+            if (Math.random() > 0.9) createSparkles(3);
+            if (Math.random() > 0.95) {
+                const creature = document.createElement('div');
+                creature.textContent = ['☁️', '🌤️', '⛅'][Math.floor(Math.random() * 3)];
+                creature.style.cssText = `
+                    position: fixed;
+                    left: -100px;
+                    top: ${Math.random() * 30}%;
+                    font-size: 4rem;
+                    pointer-events: none;
+                    z-index: 50;
+                    animation: flyAcross ${20 + Math.random() * 20}s linear forwards;
+                    opacity: 0.7;
+                `;
+                document.body.appendChild(creature);
+                setTimeout(() => creature.remove(), 40000);
+            }
+        }, 2000);
+
+        // Power decay
+        setInterval(() => {
+            state.power = Math.max(0, state.power - 1);
+            document.getElementById('powerValue').textContent = state.power;
+            document.getElementById('powerFill').style.width = state.power + '%';
+        }, 500);
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            updatePet();
+            updateCollectiblesGrid();
+            initBeatSequencer();
+            startMemoryGame();
+
+            // Focus for keyboard input
+            document.body.focus();
+
+            // Also try to focus hidden input for better compatibility
+            const hiddenInput = document.getElementById('hiddenInput');
+
+            // Re-focus when clicking anywhere
+            document.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
+                    setTimeout(() => {
+                        document.body.focus();
+                        hiddenInput.focus();
+                    }, 10);
+                }
+            });
+
+            // Handle input from hidden field (mobile fallback)
+            hiddenInput.addEventListener('input', (e) => {
+                const char = e.data;
+                if (char) {
+                    typedText += char;
+                    updateTypingDisplay();
+                    createFloatingLetter(char, window.innerWidth / 2, window.innerHeight / 2);
+                    const charCode = char.toLowerCase().charCodeAt(0);
+                    const noteIndex = (charCode - 97) % NOTES.length;
+                    if (noteIndex >= 0) playNote(NOTES[noteIndex], 0.15);
+                    createSparkles(3);
+                }
+                hiddenInput.value = '';
+            });
+
+            // Add CSS animation for particles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes explodeParticle {
+                    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+                    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+                }
+                @keyframes rippleExpand {
+                    0% { width: 0; height: 0; opacity: 1; }
+                    100% { width: 300px; height: 300px; opacity: 0; margin-left: -150px; margin-top: -150px; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Initial sparkles
+        setTimeout(() => createSparkles(30), 500);
+
+        // ============================================================
+        // CHESS GAME
+        // ============================================================
+
+        const CHESS_PIECES = {
+            K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
+            k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟'
+        };
+
+        const chess = {
+            board: [],
+            turn: 'white',
+            selected: null,
+            validMoves: [],
+            history: [],
+            capturedWhite: [],
+            capturedBlack: [],
+            whiteKingMoved: false,
+            blackKingMoved: false,
+            whiteRookAMoved: false,
+            whiteRookHMoved: false,
+            blackRookAMoved: false,
+            blackRookHMoved: false,
+            enPassantTarget: null,
+            lastMove: null,
+            flipped: false,
+            gameOver: false,
+            pendingPromotion: null,
+            botDifficulty: 'none',  // 'none', 'easy', 'medium', 'hard'
+            botColor: 'black',       // bot always plays black
+            botThinking: false
+        };
+
+        // Piece values for bot evaluation
+        const PIECE_VALUES = {
+            p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000,
+            P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000
+        };
+
+        // Position bonuses for pieces (encourages good piece placement)
+        const PAWN_TABLE = [
+            [0,  0,  0,  0,  0,  0,  0,  0],
+            [50, 50, 50, 50, 50, 50, 50, 50],
+            [10, 10, 20, 30, 30, 20, 10, 10],
+            [5,  5, 10, 25, 25, 10,  5,  5],
+            [0,  0,  0, 20, 20,  0,  0,  0],
+            [5, -5,-10,  0,  0,-10, -5,  5],
+            [5, 10, 10,-20,-20, 10, 10,  5],
+            [0,  0,  0,  0,  0,  0,  0,  0]
+        ];
+
+        const KNIGHT_TABLE = [
+            [-50,-40,-30,-30,-30,-30,-40,-50],
+            [-40,-20,  0,  0,  0,  0,-20,-40],
+            [-30,  0, 10, 15, 15, 10,  0,-30],
+            [-30,  5, 15, 20, 20, 15,  5,-30],
+            [-30,  0, 15, 20, 20, 15,  0,-30],
+            [-30,  5, 10, 15, 15, 10,  5,-30],
+            [-40,-20,  0,  5,  5,  0,-20,-40],
+            [-50,-40,-30,-30,-30,-30,-40,-50]
+        ];
+
+        const CENTER_BONUS = [
+            [0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 5, 10, 10, 5, 0, 0],
+            [0, 0, 10, 20, 20, 10, 0, 0],
+            [0, 0, 10, 20, 20, 10, 0, 0],
+            [0, 0, 5, 10, 10, 5, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0]
+        ];
+
+        const INITIAL_BOARD = [
+            ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'],
+            ['p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'],
+            ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
+        ];
+
+        function initChess() {
+            chess.board = INITIAL_BOARD.map(row => [...row]);
+            chess.turn = 'white';
+            chess.selected = null;
+            chess.validMoves = [];
+            chess.history = [];
+            chess.capturedWhite = [];
+            chess.capturedBlack = [];
+            chess.whiteKingMoved = false;
+            chess.blackKingMoved = false;
+            chess.whiteRookAMoved = false;
+            chess.whiteRookHMoved = false;
+            chess.blackRookAMoved = false;
+            chess.blackRookHMoved = false;
+            chess.enPassantTarget = null;
+            chess.lastMove = null;
+            chess.gameOver = false;
+            chess.pendingPromotion = null;
+            renderChessBoard();
+            updateChessStatus();
+        }
+
+        function resetChess() {
+            initChess();
+            document.getElementById('moveHistory').innerHTML = '<strong>Move History:</strong><br>';
+            createSparkles(20);
+            playNote(440, 0.3);
+        }
+
+        function getPieceColor(piece) {
+            if (!piece) return null;
+            return piece === piece.toUpperCase() ? 'white' : 'black';
+        }
+
+        function isValidPosition(row, col) {
+            return row >= 0 && row < 8 && col >= 0 && col < 8;
+        }
+
+        function findKing(color) {
+            const kingPiece = color === 'white' ? 'K' : 'k';
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (chess.board[r][c] === kingPiece) {
+                        return { row: r, col: c };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function isSquareAttacked(row, col, byColor) {
+            // Check all opponent pieces
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const piece = chess.board[r][c];
+                    if (piece && getPieceColor(piece) === byColor) {
+                        const moves = getRawMoves(r, c, piece, true);
+                        if (moves.some(m => m.row === row && m.col === col)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        function isInCheck(color) {
+            const king = findKing(color);
+            if (!king) return false;
+            const opponentColor = color === 'white' ? 'black' : 'white';
+            return isSquareAttacked(king.row, king.col, opponentColor);
+        }
+
+        function getRawMoves(row, col, piece, attackOnly = false) {
+            const moves = [];
+            const color = getPieceColor(piece);
+            const pieceType = piece.toLowerCase();
+
+            const addMove = (r, c) => {
+                if (!isValidPosition(r, c)) return false;
+                const target = chess.board[r][c];
+                if (target && getPieceColor(target) === color) return false;
+                moves.push({ row: r, col: c, capture: !!target });
+                return !target;
+            };
+
+            switch (pieceType) {
+                case 'p': // Pawn
+                    const direction = color === 'white' ? -1 : 1;
+                    const startRow = color === 'white' ? 6 : 1;
+
+                    // Forward moves (not when checking attacks)
+                    if (!attackOnly) {
+                        const oneForward = row + direction;
+                        if (isValidPosition(oneForward, col) && !chess.board[oneForward][col]) {
+                            moves.push({ row: oneForward, col: col, capture: false });
+                            // Double move from start
+                            if (row === startRow) {
+                                const twoForward = row + direction * 2;
+                                if (!chess.board[twoForward][col]) {
+                                    moves.push({ row: twoForward, col: col, capture: false, doublePawn: true });
+                                }
+                            }
+                        }
+                    }
+
+                    // Captures (diagonal)
+                    for (const dc of [-1, 1]) {
+                        const cr = row + direction;
+                        const cc = col + dc;
+                        if (isValidPosition(cr, cc)) {
+                            const target = chess.board[cr][cc];
+                            if (target && getPieceColor(target) !== color) {
+                                moves.push({ row: cr, col: cc, capture: true });
+                            } else if (attackOnly) {
+                                moves.push({ row: cr, col: cc, capture: false });
+                            }
+                            // En passant
+                            if (!attackOnly && chess.enPassantTarget &&
+                                chess.enPassantTarget.row === cr && chess.enPassantTarget.col === cc) {
+                                moves.push({ row: cr, col: cc, capture: true, enPassant: true });
+                            }
+                        }
+                    }
+                    break;
+
+                case 'r': // Rook
+                    for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+                        for (let i = 1; i < 8; i++) {
+                            if (!addMove(row + dr * i, col + dc * i)) break;
+                        }
+                    }
+                    break;
+
+                case 'n': // Knight
+                    for (const [dr, dc] of [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]]) {
+                        addMove(row + dr, col + dc);
+                    }
+                    break;
+
+                case 'b': // Bishop
+                    for (const [dr, dc] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+                        for (let i = 1; i < 8; i++) {
+                            if (!addMove(row + dr * i, col + dc * i)) break;
+                        }
+                    }
+                    break;
+
+                case 'q': // Queen
+                    for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+                        for (let i = 1; i < 8; i++) {
+                            if (!addMove(row + dr * i, col + dc * i)) break;
+                        }
+                    }
+                    break;
+
+                case 'k': // King
+                    for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+                        addMove(row + dr, col + dc);
+                    }
+
+                    // Castling (not when checking attacks)
+                    if (!attackOnly) {
+                        const kingMoved = color === 'white' ? chess.whiteKingMoved : chess.blackKingMoved;
+                        if (!kingMoved && !isInCheck(color)) {
+                            const homeRow = color === 'white' ? 7 : 0;
+                            if (row === homeRow) {
+                                // Kingside
+                                const rookHMoved = color === 'white' ? chess.whiteRookHMoved : chess.blackRookHMoved;
+                                if (!rookHMoved &&
+                                    !chess.board[homeRow][5] &&
+                                    !chess.board[homeRow][6] &&
+                                    chess.board[homeRow][7]?.toLowerCase() === 'r' &&
+                                    !isSquareAttacked(homeRow, 5, color === 'white' ? 'black' : 'white') &&
+                                    !isSquareAttacked(homeRow, 6, color === 'white' ? 'black' : 'white')) {
+                                    moves.push({ row: homeRow, col: 6, castle: 'kingside' });
+                                }
+                                // Queenside
+                                const rookAMoved = color === 'white' ? chess.whiteRookAMoved : chess.blackRookAMoved;
+                                if (!rookAMoved &&
+                                    !chess.board[homeRow][1] &&
+                                    !chess.board[homeRow][2] &&
+                                    !chess.board[homeRow][3] &&
+                                    chess.board[homeRow][0]?.toLowerCase() === 'r' &&
+                                    !isSquareAttacked(homeRow, 2, color === 'white' ? 'black' : 'white') &&
+                                    !isSquareAttacked(homeRow, 3, color === 'white' ? 'black' : 'white')) {
+                                    moves.push({ row: homeRow, col: 2, castle: 'queenside' });
+                                }
+                            }
+                        }
+                    }
+                    break;
+            }
+
+            return moves;
+        }
+
+        function getValidMoves(row, col) {
+            const piece = chess.board[row][col];
+            if (!piece) return [];
+
+            const color = getPieceColor(piece);
+            const rawMoves = getRawMoves(row, col, piece);
+
+            // Filter moves that would leave king in check
+            return rawMoves.filter(move => {
+                // Simulate move
+                const originalPiece = chess.board[move.row][move.col];
+                const movingPiece = chess.board[row][col];
+
+                chess.board[move.row][move.col] = movingPiece;
+                chess.board[row][col] = '';
+
+                // Handle en passant capture
+                let capturedEnPassant = null;
+                if (move.enPassant) {
+                    const captureRow = color === 'white' ? move.row + 1 : move.row - 1;
+                    capturedEnPassant = chess.board[captureRow][move.col];
+                    chess.board[captureRow][move.col] = '';
+                }
+
+                const inCheck = isInCheck(color);
+
+                // Undo move
+                chess.board[row][col] = movingPiece;
+                chess.board[move.row][move.col] = originalPiece;
+
+                if (move.enPassant) {
+                    const captureRow = color === 'white' ? move.row + 1 : move.row - 1;
+                    chess.board[captureRow][move.col] = capturedEnPassant;
+                }
+
+                return !inCheck;
+            });
+        }
+
+        function makeMove(fromRow, fromCol, toRow, toCol, promotionPiece = null) {
+            const piece = chess.board[fromRow][fromCol];
+            const color = getPieceColor(piece);
+            const captured = chess.board[toRow][toCol];
+            const move = chess.validMoves.find(m => m.row === toRow && m.col === toCol);
+
+            if (!move) return false;
+
+            // Save state for undo
+            chess.history.push({
+                board: chess.board.map(row => [...row]),
+                turn: chess.turn,
+                capturedWhite: [...chess.capturedWhite],
+                capturedBlack: [...chess.capturedBlack],
+                whiteKingMoved: chess.whiteKingMoved,
+                blackKingMoved: chess.blackKingMoved,
+                whiteRookAMoved: chess.whiteRookAMoved,
+                whiteRookHMoved: chess.whiteRookHMoved,
+                blackRookAMoved: chess.blackRookAMoved,
+                blackRookHMoved: chess.blackRookHMoved,
+                enPassantTarget: chess.enPassantTarget,
+                lastMove: chess.lastMove
+            });
+
+            // Make the move
+            chess.board[toRow][toCol] = piece;
+            chess.board[fromRow][fromCol] = '';
+
+            // Handle captures
+            if (captured) {
+                if (color === 'white') {
+                    chess.capturedWhite.push(captured);
+                } else {
+                    chess.capturedBlack.push(captured);
+                }
+            }
+
+            // En passant capture
+            if (move.enPassant) {
+                const captureRow = color === 'white' ? toRow + 1 : toRow - 1;
+                const capturedPawn = chess.board[captureRow][toCol];
+                chess.board[captureRow][toCol] = '';
+                if (color === 'white') {
+                    chess.capturedWhite.push(capturedPawn);
+                } else {
+                    chess.capturedBlack.push(capturedPawn);
+                }
+            }
+
+            // Castling
+            if (move.castle) {
+                const row = toRow;
+                if (move.castle === 'kingside') {
+                    chess.board[row][5] = chess.board[row][7];
+                    chess.board[row][7] = '';
+                } else {
+                    chess.board[row][3] = chess.board[row][0];
+                    chess.board[row][0] = '';
+                }
+            }
+
+            // Update castling rights
+            if (piece.toLowerCase() === 'k') {
+                if (color === 'white') chess.whiteKingMoved = true;
+                else chess.blackKingMoved = true;
+            }
+            if (piece.toLowerCase() === 'r') {
+                if (fromRow === 7 && fromCol === 0) chess.whiteRookAMoved = true;
+                if (fromRow === 7 && fromCol === 7) chess.whiteRookHMoved = true;
+                if (fromRow === 0 && fromCol === 0) chess.blackRookAMoved = true;
+                if (fromRow === 0 && fromCol === 7) chess.blackRookHMoved = true;
+            }
+
+            // Set en passant target
+            chess.enPassantTarget = null;
+            if (move.doublePawn) {
+                chess.enPassantTarget = {
+                    row: color === 'white' ? toRow + 1 : toRow - 1,
+                    col: toCol
+                };
+            }
+
+            // Pawn promotion
+            const promotionRow = color === 'white' ? 0 : 7;
+            if (piece.toLowerCase() === 'p' && toRow === promotionRow) {
+                if (promotionPiece) {
+                    chess.board[toRow][toCol] = promotionPiece;
+                } else {
+                    // Show promotion dialog
+                    chess.pendingPromotion = { row: toRow, col: toCol, color };
+                    showPromotionModal(color);
+                    return 'promotion';
+                }
+            }
+
+            // Record move
+            chess.lastMove = { from: { row: fromRow, col: fromCol }, to: { row: toRow, col: toCol } };
+            addMoveToHistory(piece, fromRow, fromCol, toRow, toCol, captured, move);
+
+            // Switch turns
+            chess.turn = chess.turn === 'white' ? 'black' : 'white';
+            chess.selected = null;
+            chess.validMoves = [];
+
+            // Effects
+            playNote(captured ? 300 : 500, 0.15);
+            if (captured) createSparkles(10);
+
+            return true;
+        }
+
+        function showPromotionModal(color) {
+            const modal = document.getElementById('promotionModal');
+            const pieces = document.getElementById('promotionPieces');
+            const pieceChars = color === 'white' ? ['Q', 'R', 'B', 'N'] : ['q', 'r', 'b', 'n'];
+
+            pieces.innerHTML = pieceChars.map(p => `
+                <span class="promotion-piece" onclick="selectPromotion('${p}')">${CHESS_PIECES[p]}</span>
+            `).join('');
+
+            modal.classList.add('active');
+        }
+
+        function selectPromotion(piece) {
+            if (!chess.pendingPromotion) return;
+
+            const { row, col, color } = chess.pendingPromotion;
+            chess.board[row][col] = piece;
+
+            document.getElementById('promotionModal').classList.remove('active');
+            chess.pendingPromotion = null;
+
+            // Switch turns
+            chess.turn = chess.turn === 'white' ? 'black' : 'white';
+            chess.selected = null;
+            chess.validMoves = [];
+
+            renderChessBoard();
+            updateChessStatus();
+
+            // Trigger bot move after player's promotion
+            setTimeout(triggerBotMove, 300);
+        }
+
+        function addMoveToHistory(piece, fromRow, fromCol, toRow, toCol, captured, move) {
+            const files = 'abcdefgh';
+            const ranks = '87654321';
+            const pieceSymbol = piece.toLowerCase() === 'p' ? '' : CHESS_PIECES[piece];
+            const captureSymbol = captured || move.enPassant ? 'x' : '';
+            const fromSquare = piece.toLowerCase() === 'p' && captured ? files[fromCol] : '';
+            const toSquare = files[toCol] + ranks[toRow];
+
+            let notation = '';
+            if (move.castle === 'kingside') notation = 'O-O';
+            else if (move.castle === 'queenside') notation = 'O-O-O';
+            else notation = pieceSymbol + fromSquare + captureSymbol + toSquare;
+
+            const historyDiv = document.getElementById('moveHistory');
+            const moveNumber = Math.floor(chess.history.length / 2) + 1;
+
+            if (chess.turn === 'black') {
+                historyDiv.innerHTML += `${moveNumber}. ${notation} `;
+            } else {
+                historyDiv.innerHTML += `${notation} `;
+            }
+            historyDiv.scrollTop = historyDiv.scrollHeight;
+        }
+
+        function undoChessMove() {
+            if (chess.history.length === 0 || chess.gameOver) return;
+
+            const lastState = chess.history.pop();
+            chess.board = lastState.board;
+            chess.turn = lastState.turn;
+            chess.capturedWhite = lastState.capturedWhite;
+            chess.capturedBlack = lastState.capturedBlack;
+            chess.whiteKingMoved = lastState.whiteKingMoved;
+            chess.blackKingMoved = lastState.blackKingMoved;
+            chess.whiteRookAMoved = lastState.whiteRookAMoved;
+            chess.whiteRookHMoved = lastState.whiteRookHMoved;
+            chess.blackRookAMoved = lastState.blackRookAMoved;
+            chess.blackRookHMoved = lastState.blackRookHMoved;
+            chess.enPassantTarget = lastState.enPassantTarget;
+            chess.lastMove = lastState.lastMove;
+            chess.selected = null;
+            chess.validMoves = [];
+
+            renderChessBoard();
+            updateChessStatus();
+            playNote(300, 0.1);
+        }
+
+        function flipBoard() {
+            chess.flipped = !chess.flipped;
+            renderChessBoard();
+            playNote(400, 0.1);
+        }
+
+        function renderChessBoard() {
+            const boardEl = document.getElementById('chessBoard');
+            boardEl.innerHTML = '';
+
+            for (let displayRow = 0; displayRow < 8; displayRow++) {
+                for (let displayCol = 0; displayCol < 8; displayCol++) {
+                    const row = chess.flipped ? 7 - displayRow : displayRow;
+                    const col = chess.flipped ? 7 - displayCol : displayCol;
+
+                    const square = document.createElement('div');
+                    const isLight = (row + col) % 2 === 0;
+                    square.className = `chess-square ${isLight ? 'light' : 'dark'}`;
+
+                    // Highlight last move
+                    if (chess.lastMove) {
+                        if ((row === chess.lastMove.from.row && col === chess.lastMove.from.col) ||
+                            (row === chess.lastMove.to.row && col === chess.lastMove.to.col)) {
+                            square.classList.add('last-move');
+                        }
+                    }
+
+                    // Highlight selected
+                    if (chess.selected && chess.selected.row === row && chess.selected.col === col) {
+                        square.classList.add('selected');
+                    }
+
+                    // Highlight valid moves
+                    const validMove = chess.validMoves.find(m => m.row === row && m.col === col);
+                    if (validMove) {
+                        square.classList.add(validMove.capture ? 'valid-capture' : 'valid-move');
+                    }
+
+                    // Highlight king in check
+                    const piece = chess.board[row][col];
+                    if (piece && piece.toLowerCase() === 'k') {
+                        const pieceColor = getPieceColor(piece);
+                        if (isInCheck(pieceColor)) {
+                            square.classList.add('in-check');
+                        }
+                    }
+
+                    // Add piece
+                    if (piece) {
+                        const pieceSpan = document.createElement('span');
+                        pieceSpan.className = 'chess-piece';
+                        pieceSpan.textContent = CHESS_PIECES[piece];
+                        square.appendChild(pieceSpan);
+                    }
+
+                    square.onclick = () => handleChessClick(row, col);
+                    boardEl.appendChild(square);
+                }
+            }
+
+            // Update captured pieces display
+            document.getElementById('whiteCaptured').textContent =
+                chess.capturedWhite.map(p => CHESS_PIECES[p]).join('');
+            document.getElementById('blackCaptured').textContent =
+                chess.capturedBlack.map(p => CHESS_PIECES[p]).join('');
+        }
+
+        function handleChessClick(row, col) {
+            if (chess.gameOver || chess.pendingPromotion) return;
+
+            // Block clicks when bot is thinking or it's bot's turn
+            if (chess.botThinking) return;
+            if (chess.botDifficulty !== 'none' && chess.turn === chess.botColor) return;
+
+            const piece = chess.board[row][col];
+            const pieceColor = getPieceColor(piece);
+
+            // If clicking a valid move destination
+            if (chess.selected && chess.validMoves.some(m => m.row === row && m.col === col)) {
+                console.log('Player making move from', chess.selected, 'to', {row, col});
+                const result = makeMove(chess.selected.row, chess.selected.col, row, col);
+                console.log('Move result:', result, 'Turn is now:', chess.turn);
+                if (result !== 'promotion') {
+                    renderChessBoard();
+                    updateChessStatus();
+                    // Trigger bot move after player moves
+                    console.log('Scheduling bot move...');
+                    setTimeout(triggerBotMove, 300);
+                }
+                return;
+            }
+
+            // If clicking own piece, select it
+            if (piece && pieceColor === chess.turn) {
+                chess.selected = { row, col };
+                chess.validMoves = getValidMoves(row, col);
+                playNote(600, 0.1);
+            } else {
+                // Deselect
+                chess.selected = null;
+                chess.validMoves = [];
+            }
+
+            renderChessBoard();
+        }
+
+        function updateChessStatus() {
+            const statusEl = document.getElementById('chessStatus');
+            const whitePlayer = document.getElementById('whitePlayer');
+            const blackPlayer = document.getElementById('blackPlayer');
+
+            whitePlayer.classList.toggle('active-player', chess.turn === 'white');
+            blackPlayer.classList.toggle('active-player', chess.turn === 'black');
+
+            const inCheck = isInCheck(chess.turn);
+
+            // Check for checkmate or stalemate
+            let hasValidMove = false;
+            outer: for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const piece = chess.board[r][c];
+                    if (piece && getPieceColor(piece) === chess.turn) {
+                        if (getValidMoves(r, c).length > 0) {
+                            hasValidMove = true;
+                            break outer;
+                        }
+                    }
+                }
+            }
+
+            if (!hasValidMove) {
+                chess.gameOver = true;
+                if (inCheck) {
+                    const winner = chess.turn === 'white' ? 'Black' : 'White';
+                    statusEl.textContent = `🏆 CHECKMATE! ${winner} wins!`;
+                    statusEl.style.background = 'linear-gradient(135deg, gold, orange)';
+                    showAchievement('♟️ CHECKMATE!', `${winner} wins the game!`);
+                    MEGA_RAINBOW();
+                } else {
+                    statusEl.textContent = '🤝 STALEMATE! Draw!';
+                    statusEl.style.background = 'linear-gradient(135deg, #888, #666)';
+                    showAchievement('♟️ STALEMATE!', 'The game is a draw!');
+                }
+            } else if (inCheck) {
+                statusEl.textContent = `⚠️ ${chess.turn === 'white' ? 'White' : 'Black'} is in CHECK!`;
+                statusEl.style.background = 'linear-gradient(135deg, #ff6b6b, #ee5a5a)';
+                playNote(200, 0.3, 'square');
+            } else {
+                statusEl.textContent = `${chess.turn === 'white' ? "White's" : "Black's"} Turn`;
+                statusEl.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+            }
+        }
+
+        // ===== BOT AI FUNCTIONS =====
+
+        function selectBot(difficulty, btnElement) {
+            chess.botDifficulty = difficulty;
+            console.log('Bot selected:', difficulty);
+
+            // Update button styles
+            document.querySelectorAll('.bot-btn').forEach(btn => btn.classList.remove('selected'));
+            if (btnElement) btnElement.classList.add('selected');
+
+            // Reset game when changing bot
+            resetChess();
+
+            // Play sound
+            playNote(600, 0.2);
+            createSparkles(15);
+
+            // Update status
+            const names = { none: '2 Players', easy: 'Easy Bot', medium: 'Medium Bot', hard: 'Hard Bot' };
+            document.getElementById('chessStatus').textContent = `Playing vs ${names[difficulty]}! Your turn (White)`;
+        }
+
+        function getAllMovesForColor(color) {
+            const moves = [];
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const piece = chess.board[row][col];
+                    if (piece && getPieceColor(piece) === color) {
+                        const validMoves = getValidMoves(row, col);
+                        for (const move of validMoves) {
+                            moves.push({
+                                from: { row, col },
+                                to: { row: move.row, col: move.col },
+                                piece: piece,
+                                capture: move.capture
+                            });
+                        }
+                    }
+                }
+            }
+            return moves;
+        }
+
+        function evaluateBoard() {
+            let score = 0;
+
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const piece = chess.board[row][col];
+                    if (!piece) continue;
+
+                    const color = getPieceColor(piece);
+                    const value = PIECE_VALUES[piece] || 0;
+                    const pieceType = piece.toLowerCase();
+
+                    // Base piece value
+                    let pieceScore = value;
+
+                    // Position bonus
+                    if (pieceType === 'p') {
+                        pieceScore += color === 'black' ? PAWN_TABLE[row][col] : PAWN_TABLE[7-row][col];
+                    } else if (pieceType === 'n') {
+                        pieceScore += color === 'black' ? KNIGHT_TABLE[row][col] : KNIGHT_TABLE[7-row][col];
+                    } else {
+                        pieceScore += CENTER_BONUS[row][col];
+                    }
+
+                    // Add or subtract based on color (positive = good for black/bot)
+                    score += color === 'black' ? pieceScore : -pieceScore;
+                }
+            }
+
+            return score;
+        }
+
+        function minimax(depth, alpha, beta, isMaximizing) {
+            if (depth === 0) {
+                return evaluateBoard();
+            }
+
+            const color = isMaximizing ? 'black' : 'white';
+            const moves = getAllMovesForColor(color);
+
+            if (moves.length === 0) {
+                if (isInCheck(color)) {
+                    return isMaximizing ? -100000 : 100000; // Checkmate
+                }
+                return 0; // Stalemate
+            }
+
+            if (isMaximizing) {
+                let maxEval = -Infinity;
+                for (const move of moves) {
+                    // Save state
+                    const savedPiece = chess.board[move.to.row][move.to.col];
+                    const savedFrom = chess.board[move.from.row][move.from.col];
+
+                    // Make move
+                    chess.board[move.to.row][move.to.col] = chess.board[move.from.row][move.from.col];
+                    chess.board[move.from.row][move.from.col] = '';
+
+                    const evalScore = minimax(depth - 1, alpha, beta, false);
+
+                    // Undo move
+                    chess.board[move.from.row][move.from.col] = savedFrom;
+                    chess.board[move.to.row][move.to.col] = savedPiece;
+
+                    maxEval = Math.max(maxEval, evalScore);
+                    alpha = Math.max(alpha, evalScore);
+                    if (beta <= alpha) break;
+                }
+                return maxEval;
+            } else {
+                let minEval = Infinity;
+                for (const move of moves) {
+                    // Save state
+                    const savedPiece = chess.board[move.to.row][move.to.col];
+                    const savedFrom = chess.board[move.from.row][move.from.col];
+
+                    // Make move
+                    chess.board[move.to.row][move.to.col] = chess.board[move.from.row][move.from.col];
+                    chess.board[move.from.row][move.from.col] = '';
+
+                    const evalScore = minimax(depth - 1, alpha, beta, true);
+
+                    // Undo move
+                    chess.board[move.from.row][move.from.col] = savedFrom;
+                    chess.board[move.to.row][move.to.col] = savedPiece;
+
+                    minEval = Math.min(minEval, evalScore);
+                    beta = Math.min(beta, evalScore);
+                    if (beta <= alpha) break;
+                }
+                return minEval;
+            }
+        }
+
+        function getBotMove() {
+            const moves = getAllMovesForColor('black');
+            if (moves.length === 0) return null;
+
+            if (chess.botDifficulty === 'easy') {
+                // Random move
+                return moves[Math.floor(Math.random() * moves.length)];
+            }
+
+            if (chess.botDifficulty === 'medium') {
+                // Prefer captures, then random
+                const captures = moves.filter(m => m.capture);
+                if (captures.length > 0 && Math.random() > 0.3) {
+                    // Sort by capture value
+                    captures.sort((a, b) => {
+                        const aVal = PIECE_VALUES[chess.board[a.to.row][a.to.col]] || 0;
+                        const bVal = PIECE_VALUES[chess.board[b.to.row][b.to.col]] || 0;
+                        return bVal - aVal;
+                    });
+                    return captures[0];
+                }
+                // Otherwise use shallow search
+                let bestMove = moves[0];
+                let bestScore = -Infinity;
+
+                for (const move of moves) {
+                    const savedPiece = chess.board[move.to.row][move.to.col];
+                    chess.board[move.to.row][move.to.col] = chess.board[move.from.row][move.from.col];
+                    chess.board[move.from.row][move.from.col] = '';
+
+                    const score = evaluateBoard();
+
+                    chess.board[move.from.row][move.from.col] = chess.board[move.to.row][move.to.col];
+                    chess.board[move.to.row][move.to.col] = savedPiece;
+
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestMove = move;
+                    }
+                }
+                return bestMove;
+            }
+
+            if (chess.botDifficulty === 'hard') {
+                // Use minimax with depth 3
+                let bestMove = moves[0];
+                let bestScore = -Infinity;
+
+                for (const move of moves) {
+                    const savedPiece = chess.board[move.to.row][move.to.col];
+                    chess.board[move.to.row][move.to.col] = chess.board[move.from.row][move.from.col];
+                    chess.board[move.from.row][move.from.col] = '';
+
+                    const score = minimax(2, -Infinity, Infinity, false);
+
+                    chess.board[move.from.row][move.from.col] = chess.board[move.to.row][move.to.col];
+                    chess.board[move.to.row][move.to.col] = savedPiece;
+
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestMove = move;
+                    }
+                }
+                return bestMove;
+            }
+
+            return null;
+        }
+
+        function triggerBotMove() {
+            console.log('triggerBotMove called', {
+                botDifficulty: chess.botDifficulty,
+                turn: chess.turn,
+                botColor: chess.botColor,
+                gameOver: chess.gameOver,
+                botThinking: chess.botThinking
+            });
+
+            if (chess.botDifficulty === 'none') {
+                console.log('Bot is disabled (none)');
+                return;
+            }
+            if (chess.turn !== chess.botColor) {
+                console.log('Not bot turn');
+                return;
+            }
+            if (chess.gameOver) {
+                console.log('Game over');
+                return;
+            }
+            if (chess.botThinking) {
+                console.log('Bot already thinking');
+                return;
+            }
+
+            console.log('Bot starting to think...');
+            chess.botThinking = true;
+            document.getElementById('botThinking').classList.add('active');
+
+            // Add delay for "thinking" effect
+            const thinkTime = chess.botDifficulty === 'easy' ? 500 :
+                             chess.botDifficulty === 'medium' ? 800 : 1200;
+
+            setTimeout(() => {
+                const move = getBotMove();
+                console.log('Bot chose move:', move);
+
+                if (move) {
+                    // IMPORTANT: Set validMoves for the piece we're moving (makeMove needs this)
+                    chess.selected = { row: move.from.row, col: move.from.col };
+                    chess.validMoves = getValidMoves(move.from.row, move.from.col);
+
+                    // Handle pawn promotion for bot (black pawn promotes on row 7)
+                    const piece = chess.board[move.from.row][move.from.col];
+                    if (piece === 'p' && move.to.row === 7) {
+                        // Auto-promote to queen
+                        chess.board[move.from.row][move.from.col] = '';
+                        chess.board[move.to.row][move.to.col] = 'q';
+                        chess.turn = 'white';
+                        chess.lastMove = { from: move.from, to: move.to };
+                        chess.selected = null;
+                        chess.validMoves = [];
+                        playNote(800, 0.2);
+                    } else {
+                        makeMove(move.from.row, move.from.col, move.to.row, move.to.col);
+                    }
+
+                    renderChessBoard();
+                    updateChessStatus();
+
+                    // Bot move sound
+                    playNote(400, 0.15);
+                } else {
+                    console.log('No move available for bot!');
+                }
+
+                chess.botThinking = false;
+                document.getElementById('botThinking').classList.remove('active');
+            }, thinkTime);
+        }
+
+        // Initialize chess when the page loads
+        document.addEventListener('DOMContentLoaded', initChess);
+    </script>
+</body>
+</html>
